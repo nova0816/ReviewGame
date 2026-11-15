@@ -1,4 +1,4 @@
-# Global Vocabulary Registry (Episodes 1–29)
+# Global Vocabulary Registry (Episodes 1–30)
 
 | Episode | Title | Target Vocabulary Words (15) |
 | :--- | :--- | :--- |
@@ -27,5 +27,6 @@
 | Episode 27 | Episode 27: Gentle Dental Checkup | `dentist`, `clean`, `healthy`, `visit`, `magazine`, `open`, `wide`, `mirror`, `sweets`, `mouth`, `pink`, `drink`, `spit`, `plastic`, `turn` |
 | Episode 28 | Episode 28: Garden Castle Dens | `treehouse`, `castle`, `den`, `build`, `king`, `tea`, `noisy`, `spoil`, `dress`, `pretty`, `string`, `tight`, `talk`, `fair`, `puddle` |
 | Episode 29 | Episode 29: Playful Pretend Friend | `lion`, `roar`, `head`, `slice`, `cherries`, `visitor`, `golden`, `trousers`, `jumper`, `shirt`, `fairy`, `queen`, `goodbye`, `tomorrow`, `boots` |
+| Episode 30 | Episode 30: Mountain Bus Adventure | `school`, `trip`, `children`, `hungry`, `apple`, `swap`, `mountain`, `speak`, `loudly`, `echo`, `hear`, `picnic`, `bread`, `lucky`, `quickly` |
 
-**Total Active Vocabulary Items (Ep 1, Ep 6–29):** 386
+**Total Active Vocabulary Items (Ep 1, Ep 6–30):** 401

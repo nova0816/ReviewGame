@@ -1363,6 +1363,146 @@ const episodeData = {
         emoji: "🥾"
       }
     ]
+  },
+  ep30: {
+    title: "Episode 30: Mountain Bus Adventure",
+    levels: [
+      {
+        targetWord: "school",
+        statement: "We are going on a school bus trip",
+        words: ["We", "are", "going", "on", "a", "school", "bus", "trip"],
+        distractors: ["market", "train"],
+        sentenceWithBlank: "We are going on a _______ bus trip.",
+        image: "assets/ep30_school.png",
+        emoji: "🏫"
+      },
+      {
+        targetWord: "trip",
+        statement: "Today we go on a trip to mountains",
+        words: ["Today", "we", "go", "on", "a", "trip", "to", "mountains"],
+        distractors: ["sleep", "rest"],
+        sentenceWithBlank: "Today we go on a _______ to mountains.",
+        image: "assets/ep30_trip.png",
+        emoji: "🚌"
+      },
+      {
+        targetWord: "children",
+        statement: "Children please pay attention",
+        words: ["Children", "please", "pay", "attention"],
+        distractors: ["Drivers", "Parents"],
+        sentenceWithBlank: "_______, please pay attention.",
+        image: "assets/ep30_children.png",
+        emoji: "🧒"
+      },
+      {
+        targetWord: "hungry",
+        statement: "I am very hungry today",
+        words: ["I", "am", "very", "hungry", "today"],
+        distractors: ["thirsty", "tired"],
+        sentenceWithBlank: "I am very _______ today.",
+        image: "assets/ep30_hungry.png",
+        emoji: "😋"
+      },
+      {
+        targetWord: "apple",
+        statement: "I have got a red apple",
+        words: ["I", "have", "got", "a", "red", "apple"],
+        distractors: ["orange", "banana"],
+        sentenceWithBlank: "I have got a red _______.",
+        image: "assets/ep30_apple.png",
+        emoji: "🍎"
+      },
+      {
+        targetWord: "swap",
+        statement: "Let us swap our apples",
+        words: ["Let", "us", "swap", "our", "apples"],
+        distractors: ["hide", "drop"],
+        sentenceWithBlank: "Let us _______ our apples.",
+        image: "assets/ep30_swap.png",
+        emoji: "🔄"
+      },
+      {
+        targetWord: "mountain",
+        statement: "The bus climbs up the steep mountain",
+        words: ["The", "bus", "climbs", "up", "the", "steep", "mountain"],
+        distractors: ["river", "tunnel"],
+        sentenceWithBlank: "The bus climbs up the steep _______.",
+        image: "assets/ep30_mountain.png",
+        emoji: "⛰️"
+      },
+      {
+        targetWord: "speak",
+        statement: "You speak loudly in the mountains",
+        words: ["You", "speak", "loudly", "in", "the", "mountains"],
+        distractors: ["sleep", "jump"],
+        sentenceWithBlank: "You _______ loudly in the mountains.",
+        image: "assets/ep30_speak.png",
+        emoji: "🗣️"
+      },
+      {
+        targetWord: "loudly",
+        statement: "She can shout loudly outside",
+        words: ["She", "can", "shout", "loudly", "outside"],
+        distractors: ["softly", "slowly"],
+        sentenceWithBlank: "She can shout _______ outside.",
+        image: "assets/ep30_loudly.png",
+        emoji: "📢"
+      },
+      {
+        targetWord: "echo",
+        statement: "The valley makes a loud echo",
+        words: ["The", "valley", "makes", "a", "loud", "echo"],
+        distractors: ["shadow", "rainbow"],
+        sentenceWithBlank: "The valley makes a loud _______.",
+        image: "assets/ep30_echo.png",
+        emoji: "🔊"
+      },
+      {
+        targetWord: "hear",
+        statement: "We can hear our own voice",
+        words: ["We", "can", "hear", "our", "own", "voice"],
+        distractors: ["smell", "taste"],
+        sentenceWithBlank: "We can _______ our own voice.",
+        image: "assets/ep30_hear.png",
+        emoji: "👂"
+      },
+      {
+        targetWord: "picnic",
+        statement: "Time for a lovely outdoor picnic",
+        words: ["Time", "for", "a", "lovely", "outdoor", "picnic"],
+        distractors: ["bath", "nap"],
+        sentenceWithBlank: "Time for a lovely outdoor _______.",
+        image: "assets/ep30_picnic.png",
+        emoji: "🧺"
+      },
+      {
+        targetWord: "bread",
+        statement: "The ducks would like some bread",
+        words: ["The", "ducks", "would", "like", "some", "bread"],
+        distractors: ["milk", "soup"],
+        sentenceWithBlank: "The ducks would like some _______.",
+        image: "assets/ep30_bread.png",
+        emoji: "🍞"
+      },
+      {
+        targetWord: "lucky",
+        statement: "The ducks are very lucky today",
+        words: ["The", "ducks", "are", "very", "lucky", "today"],
+        distractors: ["angry", "sad"],
+        sentenceWithBlank: "The ducks are very _______ today.",
+        image: "assets/ep30_lucky.png",
+        emoji: "🍀"
+      },
+      {
+        targetWord: "quickly",
+        statement: "The ducks eat their bread quickly",
+        words: ["The", "ducks", "eat", "their", "bread", "quickly"],
+        distractors: ["slowly", "quietly"],
+        sentenceWithBlank: "The ducks eat their bread _______.",
+        image: "assets/ep30_quickly.png",
+        emoji: "⚡"
+      }
+    ]
   }
 };
 
@@ -2030,6 +2170,98 @@ const phonicsDataMap = {
     targets: ["o", "t"],
     displayTemplate: "b o <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> s",
     distractors: ["a", "p"]
+  },
+
+  // Episode 30 (Phonics V2: 2 letters emptied including vowels, 4 choices in lowercase)
+  "school": {
+    version: 2,
+    targets: ["o", "l"],
+    displayTemplate: "s c h <span class='phonics-blank-slot' data-slot='0'>_</span> o <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "d"]
+  },
+  "trip": {
+    version: 2,
+    targets: ["r", "p"],
+    displayTemplate: "t <span class='phonics-blank-slot' data-slot='0'>_</span> i <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["l", "b"]
+  },
+  "children": {
+    version: 2,
+    targets: ["i", "e"],
+    displayTemplate: "c h <span class='phonics-blank-slot' data-slot='0'>_</span> l d r <span class='phonics-blank-slot' data-slot='1'>_</span> n",
+    distractors: ["o", "a"]
+  },
+  "hungry": {
+    version: 2,
+    targets: ["u", "g"],
+    displayTemplate: "h <span class='phonics-blank-slot' data-slot='0'>_</span> n <span class='phonics-blank-slot' data-slot='1'>_</span> r y",
+    distractors: ["a", "d"]
+  },
+  "apple": {
+    version: 2,
+    targets: ["p", "e"],
+    displayTemplate: "a <span class='phonics-blank-slot' data-slot='0'>_</span> p l <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["b", "i"]
+  },
+  "swap": {
+    version: 2,
+    targets: ["w", "p"],
+    displayTemplate: "s <span class='phonics-blank-slot' data-slot='0'>_</span> a <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["m", "t"]
+  },
+  "mountain": {
+    version: 2,
+    targets: ["o", "u"],
+    displayTemplate: "m <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> n t a i n",
+    distractors: ["a", "e"]
+  },
+  "speak": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "s p <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> k",
+    distractors: ["o", "i"]
+  },
+  "loudly": {
+    version: 2,
+    targets: ["o", "u"],
+    displayTemplate: "l <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> d l y",
+    distractors: ["a", "e"]
+  },
+  "echo": {
+    version: 2,
+    targets: ["c", "o"],
+    displayTemplate: "e <span class='phonics-blank-slot' data-slot='0'>_</span> h <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["k", "a"]
+  },
+  "hear": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "h <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> r",
+    distractors: ["o", "i"]
+  },
+  "picnic": {
+    version: 2,
+    targets: ["i", "c"],
+    displayTemplate: "p <span class='phonics-blank-slot' data-slot='0'>_</span> c n i <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["e", "k"]
+  },
+  "bread": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "b r <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> d",
+    distractors: ["o", "u"]
+  },
+  "lucky": {
+    version: 2,
+    targets: ["u", "c"],
+    displayTemplate: "l <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> k y",
+    distractors: ["o", "t"]
+  },
+  "quickly": {
+    version: 2,
+    targets: ["u", "k"],
+    displayTemplate: "q <span class='phonics-blank-slot' data-slot='0'>_</span> i c <span class='phonics-blank-slot' data-slot='1'>_</span> l y",
+    distractors: ["a", "t"]
   }
 };
 
@@ -2970,6 +3202,23 @@ const phonicsChineseExplanations = {
     goodbye: "再見 / 道別告辭",
     tomorrow: "明天 / 明日",
     boots: "靴子 / 雨靴"
+  },
+  ep30: {
+    school: "學校 / 校園",
+    trip: "旅行 / 短途郊遊",
+    children: "孩子們 / 兒童學童",
+    hungry: "飢餓的 / 肚子餓的",
+    apple: "蘋果 / 鮮甜蘋果",
+    swap: "交換 / 互相替換",
+    mountain: "高山 / 群山山脈",
+    speak: "說話 / 開口說話",
+    loudly: "大聲地 / 響亮地",
+    echo: "回音 / 回聲反響",
+    hear: "聽見 / 聽到聲音",
+    picnic: "野餐 / 戶外野餐",
+    bread: "麵包 / 麵包片",
+    lucky: "幸運的 / 好運氣的",
+    quickly: "飛快地 / 迅速快速地"
   }
 };
 
