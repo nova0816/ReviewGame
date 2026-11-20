@@ -1503,6 +1503,146 @@ const episodeData = {
         emoji: "⚡"
       }
     ]
+  },
+  ep31: {
+    title: "Episode 31: Cozy Bunny Burrow",
+    levels: [
+      {
+        targetWord: "rabbit",
+        statement: "Playing with our friend Rebecca Rabbit",
+        words: ["Playing", "with", "our", "friend", "Rebecca", "Rabbit"],
+        distractors: ["puppy", "kitten"],
+        sentenceWithBlank: "Playing with our friend Rebecca _______.",
+        image: "assets/ep31_rabbit.png",
+        emoji: "🐰"
+      },
+      {
+        targetWord: "stairs",
+        statement: "We do not have stairs at home",
+        words: ["We", "do", "not", "have", "stairs", "at", "home"],
+        distractors: ["doors", "chairs"],
+        sentenceWithBlank: "We do not have _______ at home.",
+        image: "assets/ep31_stairs.png",
+        emoji: "🪜"
+      },
+      {
+        targetWord: "scared",
+        statement: "He is a bit scared of height",
+        words: ["He", "is", "a", "bit", "scared", "of", "height"],
+        distractors: ["proud", "sleepy"],
+        sentenceWithBlank: "He is a bit _______ of height.",
+        image: "assets/ep31_scared.png",
+        emoji: "😨"
+      },
+      {
+        targetWord: "downstairs",
+        statement: "Mummy carries him downstairs safely",
+        words: ["Mummy", "carries", "him", "downstairs", "safely"],
+        distractors: ["outside", "backward"],
+        sentenceWithBlank: "Mummy carries him _______ safely.",
+        image: "assets/ep31_downstairs.png",
+        emoji: "🏠"
+      },
+      {
+        targetWord: "drive",
+        statement: "Mummy can drive the car today",
+        words: ["Mummy", "can", "drive", "the", "car", "today"],
+        distractors: ["paint", "wash"],
+        sentenceWithBlank: "Mummy can _______ the car today.",
+        image: "assets/ep31_drive.png",
+        emoji: "🚗"
+      },
+      {
+        targetWord: "excited",
+        statement: "The children are very excited today",
+        words: ["The", "children", "are", "very", "excited", "today"],
+        distractors: ["bored", "angry"],
+        sentenceWithBlank: "The children are very _______ today.",
+        image: "assets/ep31_excited.png",
+        emoji: "🤩"
+      },
+      {
+        targetWord: "carrot",
+        statement: "A sunny garden full of carrot plants",
+        words: ["A", "sunny", "garden", "full", "of", "carrot", "plants"],
+        distractors: ["potato", "flower"],
+        sentenceWithBlank: "A sunny garden full of _______ plants.",
+        image: "assets/ep31_carrot.png",
+        emoji: "🥕"
+      },
+      {
+        targetWord: "burrow",
+        statement: "The grassy hill is a rabbit burrow",
+        words: ["The", "grassy", "hill", "is", "a", "rabbit", "burrow"],
+        distractors: ["castle", "tower"],
+        sentenceWithBlank: "The grassy hill is a rabbit _______.",
+        image: "assets/ep31_burrow.png",
+        emoji: "🏡"
+      },
+      {
+        targetWord: "tunnels",
+        statement: "Rabbits run through cozy underground tunnels",
+        words: ["Rabbits", "run", "through", "cozy", "underground", "tunnels"],
+        distractors: ["rivers", "bridges"],
+        sentenceWithBlank: "Rabbits run through cozy underground _______.",
+        image: "assets/ep31_tunnels.png",
+        emoji: "🚇"
+      },
+      {
+        targetWord: "bedroom",
+        statement: "Welcome to our cozy underground bedroom",
+        words: ["Welcome", "to", "our", "cozy", "underground", "bedroom"],
+        distractors: ["garage", "kitchen"],
+        sentenceWithBlank: "Welcome to our cozy underground _______.",
+        image: "assets/ep31_bedroom.png",
+        emoji: "🛏️"
+      },
+      {
+        targetWord: "window",
+        statement: "Sunlight streams through the round window",
+        words: ["Sunlight", "streams", "through", "the", "round", "window"],
+        distractors: ["carpet", "pillow"],
+        sentenceWithBlank: "Sunlight streams through the round _______.",
+        image: "assets/ep31_window.png",
+        emoji: "🪟"
+      },
+      {
+        targetWord: "nose",
+        statement: "Twitch your little nose like a rabbit",
+        words: ["Twitch", "your", "little", "nose", "like", "a", "rabbit"],
+        distractors: ["elbow", "knee"],
+        sentenceWithBlank: "Twitch your little _______ like a rabbit.",
+        image: "assets/ep31_nose.png",
+        emoji: "👃"
+      },
+      {
+        targetWord: "eat",
+        statement: "Rabbits love to eat crunchy vegetables",
+        words: ["Rabbits", "love", "to", "eat", "crunchy", "vegetables"],
+        distractors: ["bake", "throw"],
+        sentenceWithBlank: "Rabbits love to _______ crunchy vegetables.",
+        image: "assets/ep31_eat.png",
+        emoji: "🍽️"
+      },
+      {
+        targetWord: "delicious",
+        statement: "The fresh sweet carrots taste delicious",
+        words: ["The", "fresh", "sweet", "carrots", "taste", "delicious"],
+        distractors: ["sour", "bitter"],
+        sentenceWithBlank: "The fresh sweet carrots taste _______.",
+        image: "assets/ep31_delicious.png",
+        emoji: "😋"
+      },
+      {
+        targetWord: "favorite",
+        statement: "Carrot cake is their favorite dessert",
+        words: ["Carrot", "cake", "is", "their", "favorite", "dessert"],
+        distractors: ["worst", "boring"],
+        sentenceWithBlank: "Carrot cake is their _______ dessert.",
+        image: "assets/ep31_favorite.png",
+        emoji: "🎂"
+      }
+    ]
   }
 };
 
@@ -2262,6 +2402,96 @@ const phonicsDataMap = {
     targets: ["u", "k"],
     displayTemplate: "q <span class='phonics-blank-slot' data-slot='0'>_</span> i c <span class='phonics-blank-slot' data-slot='1'>_</span> l y",
     distractors: ["a", "t"]
+  },
+  "rabbit": {
+    version: 2,
+    targets: ["a", "b"],
+    displayTemplate: "r <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> b i t",
+    distractors: ["o", "d"]
+  },
+  "stairs": {
+    version: 2,
+    targets: ["a", "i"],
+    displayTemplate: "s t <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> r s",
+    distractors: ["e", "o"]
+  },
+  "scared": {
+    version: 2,
+    targets: ["a", "e"],
+    displayTemplate: "s c <span class='phonics-blank-slot' data-slot='0'>_</span> r <span class='phonics-blank-slot' data-slot='1'>_</span> d",
+    distractors: ["o", "i"]
+  },
+  "downstairs": {
+    version: 2,
+    targets: ["o", "a"],
+    displayTemplate: "d <span class='phonics-blank-slot' data-slot='0'>_</span> w n s t <span class='phonics-blank-slot' data-slot='1'>_</span> i r s",
+    distractors: ["u", "e"]
+  },
+  "drive": {
+    version: 2,
+    targets: ["i", "e"],
+    displayTemplate: "d r <span class='phonics-blank-slot' data-slot='0'>_</span> v <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "o"]
+  },
+  "excited": {
+    version: 2,
+    targets: ["i", "e"],
+    displayTemplate: "e x c <span class='phonics-blank-slot' data-slot='0'>_</span> t <span class='phonics-blank-slot' data-slot='1'>_</span> d",
+    distractors: ["a", "o"]
+  },
+  "carrot": {
+    version: 2,
+    targets: ["a", "o"],
+    displayTemplate: "c <span class='phonics-blank-slot' data-slot='0'>_</span> r r <span class='phonics-blank-slot' data-slot='1'>_</span> t",
+    distractors: ["e", "u"]
+  },
+  "burrow": {
+    version: 2,
+    targets: ["u", "o"],
+    displayTemplate: "b <span class='phonics-blank-slot' data-slot='0'>_</span> r r <span class='phonics-blank-slot' data-slot='1'>_</span> w",
+    distractors: ["a", "e"]
+  },
+  "tunnels": {
+    version: 2,
+    targets: ["u", "e"],
+    displayTemplate: "t <span class='phonics-blank-slot' data-slot='0'>_</span> n n <span class='phonics-blank-slot' data-slot='1'>_</span> l s",
+    distractors: ["o", "a"]
+  },
+  "bedroom": {
+    version: 2,
+    targets: ["e", "o"],
+    displayTemplate: "b <span class='phonics-blank-slot' data-slot='0'>_</span> d r <span class='phonics-blank-slot' data-slot='1'>_</span> o m",
+    distractors: ["a", "u"]
+  },
+  "window": {
+    version: 2,
+    targets: ["i", "o"],
+    displayTemplate: "w <span class='phonics-blank-slot' data-slot='0'>_</span> n d <span class='phonics-blank-slot' data-slot='1'>_</span> w",
+    distractors: ["e", "a"]
+  },
+  "nose": {
+    version: 2,
+    targets: ["o", "e"],
+    displayTemplate: "n <span class='phonics-blank-slot' data-slot='0'>_</span> s <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "i"]
+  },
+  "eat": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "<span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> t",
+    distractors: ["o", "i"]
+  },
+  "delicious": {
+    version: 2,
+    targets: ["e", "i"],
+    displayTemplate: "d <span class='phonics-blank-slot' data-slot='0'>_</span> l <span class='phonics-blank-slot' data-slot='1'>_</span> c i o u s",
+    distractors: ["a", "o"]
+  },
+  "favorite": {
+    version: 2,
+    targets: ["a", "i"],
+    displayTemplate: "f <span class='phonics-blank-slot' data-slot='0'>_</span> v o r <span class='phonics-blank-slot' data-slot='1'>_</span> t e",
+    distractors: ["e", "u"]
   }
 };
 
@@ -3219,6 +3449,23 @@ const phonicsChineseExplanations = {
     bread: "麵包 / 麵包片",
     lucky: "幸運的 / 好運氣的",
     quickly: "飛快地 / 迅速快速地"
+  },
+  ep31: {
+    rabbit: "兔子 / 小白兔",
+    stairs: "樓梯 / 階梯",
+    scared: "害怕的 / 膽小受驚的",
+    downstairs: "往樓下 / 在樓下",
+    drive: "開車 / 駕駛行車",
+    excited: "興奮的 / 雀躍期待的",
+    carrot: "胡蘿蔔 / 紅蘿蔔",
+    burrow: "兔穴 / 兔子地洞家園",
+    tunnels: "地道 / 地底隧道",
+    bedroom: "臥室 / 寢室臥房",
+    window: "窗戶 / 採光窗",
+    nose: "鼻子 / 小鼻頭",
+    eat: "吃 / 品嚐進食",
+    delicious: "美味的 / 可口好吃的",
+    favorite: "最喜愛的 / 最喜歡的"
   }
 };
 

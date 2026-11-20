@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=61.0.0">
+  <link rel="stylesheet" href="style.css?v=62.0.0">
 </head>
 <body>
   <!-- Background autumn leaf decorations -->
@@ -319,10 +319,20 @@
           <span class="episode-card-title">Episode 30</span>
           <span class="episode-card-desc">Mountain Bus Adventure</span>
         </button>
+
+        <!-- Active Episode 31 -->
+        <button class="episode-card active" id="episodeCard31" onclick="onEpisodeCardClick('ep31')" aria-label="Play Episode 31: Cozy Bunny Burrow">
+          <div class="episode-image-container">
+            <img src="assets/ep31_cover.png" alt="Cozy Bunny Burrow illustration" class="episode-card-img">
+          </div>
+          <span class="episode-card-badge">Active 🟢</span>
+          <span class="episode-card-title">Episode 31</span>
+          <span class="episode-card-desc">Cozy Bunny Burrow</span>
+        </button>
       </div>
 
       <div class="start-footer">
-        <span class="version-tag">v61.0.0</span>
+        <span class="version-tag">v62.0.0</span>
       </div>
     </div>
   </div>
@@ -576,6 +586,6 @@
   <!-- Canvas for Confetti -->
   <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
 
-  <script src="app.js?v=61.0.0"></script>
+  <script src="app.js?v=62.0.0"></script>
 </body>
 </html>
