@@ -1,4 +1,4 @@
-# Global Vocabulary Registry (Episodes 1–31)
+# Global Vocabulary Registry (Episodes 1–32)
 
 | Episode | Title | Target Vocabulary Words (15) |
 | :--- | :--- | :--- |
@@ -29,5 +29,6 @@
 | Episode 29 | Episode 29: Playful Pretend Friend | `lion`, `roar`, `head`, `slice`, `cherries`, `visitor`, `golden`, `trousers`, `jumper`, `shirt`, `fairy`, `queen`, `goodbye`, `tomorrow`, `boots` |
 | Episode 30 | Episode 30: Mountain Bus Adventure | `school`, `trip`, `children`, `hungry`, `apple`, `swap`, `mountain`, `speak`, `loudly`, `echo`, `hear`, `picnic`, `bread`, `lucky`, `quickly` |
 | Episode 31 | Episode 31: Cozy Bunny Burrow | `rabbit`, `stairs`, `scared`, `downstairs`, `drive`, `excited`, `carrot`, `burrow`, `tunnels`, `bedroom`, `window`, `nose`, `eat`, `delicious`, `favorite` |
+| Episode 32 | Episode 32: Woodland Nature Trail | `countryside`, `nature`, `trail`, `start`, `sign`, `forget`, `car`, `interesting`, `follow`, `quiet`, `binoculars`, `disgusting`, `collect`, `salad`, `umbrella` |
 
-**Total Active Vocabulary Items (Ep 1, Ep 6–31):** 416
+**Total Active Vocabulary Items (Ep 1, Ep 6–32):** 431

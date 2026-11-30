@@ -1643,6 +1643,146 @@ const episodeData = {
         emoji: "🎂"
       }
     ]
+  },
+  ep32: {
+    title: "Episode 32: Woodland Nature Trail",
+    levels: [
+      {
+        targetWord: "countryside",
+        statement: "Driving our car into the sunny countryside",
+        words: ["Driving", "our", "car", "into", "the", "sunny", "countryside"],
+        distractors: ["airport", "station"],
+        sentenceWithBlank: "Driving our car into the sunny _______.",
+        image: "assets/ep32_countryside.png",
+        emoji: "🌄"
+      },
+      {
+        targetWord: "nature",
+        statement: "Walking along the lovely nature trail",
+        words: ["Walking", "along", "the", "lovely", "nature", "trail"],
+        distractors: ["city", "street"],
+        sentenceWithBlank: "Walking along the lovely _______ trail.",
+        image: "assets/ep32_nature.png",
+        emoji: "🌿"
+      },
+      {
+        targetWord: "trail",
+        statement: "Following the quiet woodland trail today",
+        words: ["Following", "the", "quiet", "woodland", "trail", "today"],
+        distractors: ["bridge", "ladder"],
+        sentenceWithBlank: "Following the quiet woodland _______ today.",
+        image: "assets/ep32_trail.png",
+        emoji: "🌲"
+      },
+      {
+        targetWord: "start",
+        statement: "A wooden sign marks the trail start",
+        words: ["A", "wooden", "sign", "marks", "the", "trail", "start"],
+        distractors: ["finish", "corner"],
+        sentenceWithBlank: "A wooden sign marks the trail _______.",
+        image: "assets/ep32_start.png",
+        emoji: "🏁"
+      },
+      {
+        targetWord: "sign",
+        statement: "Looking closely at the trail guide sign",
+        words: ["Looking", "closely", "at", "the", "trail", "guide", "sign"],
+        distractors: ["lamp", "fence"],
+        sentenceWithBlank: "Looking closely at the trail guide _______.",
+        image: "assets/ep32_sign.png",
+        emoji: "🪧"
+      },
+      {
+        targetWord: "forget",
+        statement: "Do not forget the tasty picnic lunch",
+        words: ["Do", "not", "forget", "the", "tasty", "picnic", "lunch"],
+        distractors: ["borrow", "drop"],
+        sentenceWithBlank: "Do not _______ the tasty picnic lunch.",
+        image: "assets/ep32_forget.png",
+        emoji: "🧺"
+      },
+      {
+        targetWord: "car",
+        statement: "The picnic basket is still in the car",
+        words: ["The", "picnic", "basket", "is", "still", "in", "the", "car"],
+        distractors: ["boat", "plane"],
+        sentenceWithBlank: "The picnic basket is still in the _______.",
+        image: "assets/ep32_car.png",
+        emoji: "🚗"
+      },
+      {
+        targetWord: "interesting",
+        statement: "What interesting things can you spot outside",
+        words: ["What", "interesting", "things", "can", "you", "spot", "outside"],
+        distractors: ["sleepy", "boring"],
+        sentenceWithBlank: "What _______ things can you spot outside.",
+        image: "assets/ep32_interesting.png",
+        emoji: "🔍"
+      },
+      {
+        targetWord: "follow",
+        statement: "Follow the tiny animal tracks through woods",
+        words: ["Follow", "the", "tiny", "animal", "tracks", "through", "woods"],
+        distractors: ["throw", "hide"],
+        sentenceWithBlank: "_______ the tiny animal tracks through woods.",
+        image: "assets/ep32_follow.png",
+        emoji: "🐾"
+      },
+      {
+        targetWord: "quiet",
+        statement: "We must be very quiet near the birds",
+        words: ["We", "must", "be", "very", "quiet", "near", "the", "birds"],
+        distractors: ["loud", "wild"],
+        sentenceWithBlank: "We must be very _______ near the birds.",
+        image: "assets/ep32_quiet.png",
+        emoji: "🤫"
+      },
+      {
+        targetWord: "binoculars",
+        statement: "Peppa looks through the shiny binoculars",
+        words: ["Peppa", "looks", "through", "the", "shiny", "binoculars"],
+        distractors: ["compass", "whistle"],
+        sentenceWithBlank: "Peppa looks through the shiny _______.",
+        image: "assets/ep32_binoculars.png",
+        emoji: "🔭"
+      },
+      {
+        targetWord: "disgusting",
+        statement: "Eating wiggly worms seems very disgusting",
+        words: ["Eating", "wiggly", "worms", "seems", "very", "disgusting"],
+        distractors: ["delicious", "sweet"],
+        sentenceWithBlank: "Eating wiggly worms seems very _______.",
+        image: "assets/ep32_disgusting.png",
+        emoji: "🪱"
+      },
+      {
+        targetWord: "collect",
+        statement: "Busy ants collect fresh green leaves",
+        words: ["Busy", "ants", "collect", "fresh", "green", "leaves"],
+        distractors: ["waste", "lose"],
+        sentenceWithBlank: "Busy ants _______ fresh green leaves.",
+        image: "assets/ep32_collect.png",
+        emoji: "🐜"
+      },
+      {
+        targetWord: "salad",
+        statement: "The hungry ants eat crunchy green salad",
+        words: ["The", "hungry", "ants", "eat", "crunchy", "green", "salad"],
+        distractors: ["pancake", "biscuit"],
+        sentenceWithBlank: "The hungry ants eat crunchy green _______.",
+        image: "assets/ep32_salad.png",
+        emoji: "🥗"
+      },
+      {
+        targetWord: "umbrella",
+        statement: "Mummy Pig opens a bright red umbrella",
+        words: ["Mummy", "Pig", "opens", "a", "bright", "red", "umbrella"],
+        distractors: ["raincoat", "scarf"],
+        sentenceWithBlank: "Mummy Pig opens a bright red _______.",
+        image: "assets/ep32_umbrella.png",
+        emoji: "☂️"
+      }
+    ]
   }
 };
 
@@ -2492,6 +2632,96 @@ const phonicsDataMap = {
     targets: ["a", "i"],
     displayTemplate: "f <span class='phonics-blank-slot' data-slot='0'>_</span> v o r <span class='phonics-blank-slot' data-slot='1'>_</span> t e",
     distractors: ["e", "u"]
+  },
+  "countryside": {
+    version: 2,
+    targets: ["o", "u"],
+    displayTemplate: "c <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> n t r y s i d e",
+    distractors: ["a", "e"]
+  },
+  "nature": {
+    version: 2,
+    targets: ["a", "u"],
+    displayTemplate: "n <span class='phonics-blank-slot' data-slot='0'>_</span> t <span class='phonics-blank-slot' data-slot='1'>_</span> r e",
+    distractors: ["o", "i"]
+  },
+  "trail": {
+    version: 2,
+    targets: ["a", "i"],
+    displayTemplate: "t r <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> l",
+    distractors: ["e", "o"]
+  },
+  "start": {
+    version: 2,
+    targets: ["a", "r"],
+    displayTemplate: "s t <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> t",
+    distractors: ["o", "p"]
+  },
+  "sign": {
+    version: 2,
+    targets: ["i", "g"],
+    displayTemplate: "s <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> n",
+    distractors: ["e", "o"]
+  },
+  "forget": {
+    version: 2,
+    targets: ["o", "e"],
+    displayTemplate: "f <span class='phonics-blank-slot' data-slot='0'>_</span> r g <span class='phonics-blank-slot' data-slot='1'>_</span> t",
+    distractors: ["a", "i"]
+  },
+  "car": {
+    version: 2,
+    targets: ["a", "r"],
+    displayTemplate: "c <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["o", "p"]
+  },
+  "interesting": {
+    version: 2,
+    targets: ["e", "i"],
+    displayTemplate: "i n t <span class='phonics-blank-slot' data-slot='0'>_</span> r e s t <span class='phonics-blank-slot' data-slot='1'>_</span> n g",
+    distractors: ["a", "o"]
+  },
+  "follow": {
+    version: 2,
+    targets: ["o", "w"],
+    displayTemplate: "f o l l <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "m"]
+  },
+  "quiet": {
+    version: 2,
+    targets: ["u", "e"],
+    displayTemplate: "q <span class='phonics-blank-slot' data-slot='0'>_</span> i <span class='phonics-blank-slot' data-slot='1'>_</span> t",
+    distractors: ["o", "a"]
+  },
+  "binoculars": {
+    version: 2,
+    targets: ["i", "o"],
+    displayTemplate: "b <span class='phonics-blank-slot' data-slot='0'>_</span> n <span class='phonics-blank-slot' data-slot='1'>_</span> c u l a r s",
+    distractors: ["e", "u"]
+  },
+  "disgusting": {
+    version: 2,
+    targets: ["i", "u"],
+    displayTemplate: "d <span class='phonics-blank-slot' data-slot='0'>_</span> s g <span class='phonics-blank-slot' data-slot='1'>_</span> s t i n g",
+    distractors: ["e", "a"]
+  },
+  "collect": {
+    version: 2,
+    targets: ["o", "e"],
+    displayTemplate: "c <span class='phonics-blank-slot' data-slot='0'>_</span> l l <span class='phonics-blank-slot' data-slot='1'>_</span> c t",
+    distractors: ["a", "i"]
+  },
+  "salad": {
+    version: 2,
+    targets: ["a", "a"],
+    displayTemplate: "s <span class='phonics-blank-slot' data-slot='0'>_</span> l <span class='phonics-blank-slot' data-slot='1'>_</span> d",
+    distractors: ["e", "o"]
+  },
+  "umbrella": {
+    version: 2,
+    targets: ["u", "e"],
+    displayTemplate: "<span class='phonics-blank-slot' data-slot='0'>_</span> m b r <span class='phonics-blank-slot' data-slot='1'>_</span> l l a",
+    distractors: ["o", "i"]
   }
 };
 
@@ -3466,6 +3696,23 @@ const phonicsChineseExplanations = {
     eat: "吃 / 品嚐進食",
     delicious: "美味的 / 可口好吃的",
     favorite: "最喜愛的 / 最喜歡的"
+  },
+  ep32: {
+    countryside: "鄉村 / 郊外鄉間",
+    nature: "大自然 / 自然生態",
+    trail: "步道 / 林間小徑",
+    start: "起點 / 開始出發",
+    sign: "標誌 / 指示看板",
+    forget: "忘記 / 遺漏落下",
+    car: "汽車 / 家用車",
+    interesting: "有趣的 / 引人入勝的",
+    follow: "跟隨 / 順著前行",
+    quiet: "安靜的 / 輕聲無聲的",
+    binoculars: "雙筒望遠鏡 / 望遠鏡",
+    disgusting: "令人討厭的 / 噁心的",
+    collect: "收集 / 採集運送",
+    salad: "沙拉 / 蔬菜沙拉",
+    umbrella: "雨傘 / 遮雨傘"
   }
 };
 
