@@ -1,4 +1,4 @@
-# Global Vocabulary Registry (Episodes 1–32)
+# Global Vocabulary Registry (Episodes 1–33)
 
 | Episode | Title | Target Vocabulary Words (15) |
 | :--- | :--- | :--- |
@@ -30,5 +30,6 @@
 | Episode 30 | Episode 30: Mountain Bus Adventure | `school`, `trip`, `children`, `hungry`, `apple`, `swap`, `mountain`, `speak`, `loudly`, `echo`, `hear`, `picnic`, `bread`, `lucky`, `quickly` |
 | Episode 31 | Episode 31: Cozy Bunny Burrow | `rabbit`, `stairs`, `scared`, `downstairs`, `drive`, `excited`, `carrot`, `burrow`, `tunnels`, `bedroom`, `window`, `nose`, `eat`, `delicious`, `favorite` |
 | Episode 32 | Episode 32: Woodland Nature Trail | `countryside`, `nature`, `trail`, `start`, `sign`, `forget`, `car`, `interesting`, `follow`, `quiet`, `binoculars`, `disgusting`, `collect`, `salad`, `umbrella` |
+| Episode 33 | Episode 33: Friendly Pen Pal Letter | `playgroup`, `pal`, `france`, `donkey`, `zebra`, `address`, `french`, `expert`, `mean`, `princess`, `phone`, `number`, `words`, `understand`, `show` |
 
-**Total Active Vocabulary Items (Ep 1, Ep 6–32):** 431
+**Total Active Vocabulary Items (Ep 1, Ep 6–33):** 446

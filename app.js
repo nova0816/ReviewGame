@@ -1783,6 +1783,146 @@ const episodeData = {
         emoji: "☂️"
       }
     ]
+  },
+  ep33: {
+    title: "Episode 33: Friendly Pen Pal Letter",
+    levels: [
+      {
+        targetWord: "playgroup",
+        statement: "Children gather happily at their playgroup",
+        words: ["Children", "gather", "happily", "at", "their", "playgroup"],
+        distractors: ["bedroom", "garage"],
+        sentenceWithBlank: "Children gather happily at their _______.",
+        image: "assets/ep33_playgroup.png",
+        emoji: "🏫"
+      },
+      {
+        targetWord: "pal",
+        statement: "Writing a nice letter to a pen pal",
+        words: ["Writing", "a", "nice", "letter", "to", "a", "pen", "pal"],
+        distractors: ["monster", "robot"],
+        sentenceWithBlank: "Writing a nice letter to a pen _______.",
+        image: "assets/ep33_pal.png",
+        emoji: "✉️"
+      },
+      {
+        targetWord: "france",
+        statement: "Her friendly pen pal lives in France",
+        words: ["Her", "friendly", "pen", "pal", "lives", "in", "France"],
+        distractors: ["ocean", "forest"],
+        sentenceWithBlank: "Her friendly pen pal lives in _______.",
+        image: "assets/ep33_france.png",
+        emoji: "🇫🇷"
+      },
+      {
+        targetWord: "donkey",
+        statement: "Her new friend is Delphine Donkey",
+        words: ["Her", "new", "friend", "is", "Delphine", "Donkey"],
+        distractors: ["kitten", "monkey"],
+        sentenceWithBlank: "Her new friend is Delphine _______.",
+        image: "assets/ep33_donkey.png",
+        emoji: "🫏"
+      },
+      {
+        targetWord: "zebra",
+        statement: "Mr Zebra brings mail in the morning",
+        words: ["Mr", "Zebra", "brings", "mail", "in", "the", "morning"],
+        distractors: ["Lion", "Tiger"],
+        sentenceWithBlank: "Mr _______ brings mail in the morning.",
+        image: "assets/ep33_zebra.png",
+        emoji: "🦓"
+      },
+      {
+        targetWord: "address",
+        statement: "The letter has Peppa's home address",
+        words: ["The", "letter", "has", "Peppa's", "home", "address"],
+        distractors: ["kitchen", "blanket"],
+        sentenceWithBlank: "The letter has Peppa's home _______.",
+        image: "assets/ep33_address.png",
+        emoji: "📫"
+      },
+      {
+        targetWord: "french",
+        statement: "Delphine wrote the message in French",
+        words: ["Delphine", "wrote", "the", "message", "in", "French"],
+        distractors: ["pencil", "colors"],
+        sentenceWithBlank: "Delphine wrote the message in _______.",
+        image: "assets/ep33_french.png",
+        emoji: "🗣️"
+      },
+      {
+        targetWord: "expert",
+        statement: "Daddy Pig thinks he is a language expert",
+        words: ["Daddy", "Pig", "thinks", "he", "is", "a", "language", "expert"],
+        distractors: ["stranger", "beginner"],
+        sentenceWithBlank: "Daddy Pig thinks he is a language _______.",
+        image: "assets/ep33_expert.png",
+        emoji: "👓"
+      },
+      {
+        targetWord: "mean",
+        statement: "What do these friendly French words mean",
+        words: ["What", "do", "these", "friendly", "French", "words", "mean"],
+        distractors: ["break", "forget"],
+        sentenceWithBlank: "What do these friendly French words _______.",
+        image: "assets/ep33_mean.png",
+        emoji: "❓"
+      },
+      {
+        targetWord: "princess",
+        statement: "Delphine likes playing as a fairy princess",
+        words: ["Delphine", "likes", "playing", "as", "a", "fairy", "princess"],
+        distractors: ["captain", "doctor"],
+        sentenceWithBlank: "Delphine likes playing as a fairy _______.",
+        image: "assets/ep33_princess.png",
+        emoji: "👑"
+      },
+      {
+        targetWord: "phone",
+        statement: "Mummy Pig calls Delphine on the phone",
+        words: ["Mummy", "Pig", "calls", "Delphine", "on", "the", "phone"],
+        distractors: ["radio", "drum"],
+        sentenceWithBlank: "Mummy Pig calls Delphine on the _______.",
+        image: "assets/ep33_phone.png",
+        emoji: "☎️"
+      },
+      {
+        targetWord: "number",
+        statement: "Delphine's phone number is on the letter",
+        words: ["Delphine's", "phone", "number", "is", "on", "the", "letter"],
+        distractors: ["clock", "stamp"],
+        sentenceWithBlank: "Delphine's phone _______ is on the letter.",
+        image: "assets/ep33_number.png",
+        emoji: "🔢"
+      },
+      {
+        targetWord: "words",
+        statement: "Peppa practices learning new French words",
+        words: ["Peppa", "practices", "learning", "new", "French", "words"],
+        distractors: ["shoes", "dishes"],
+        sentenceWithBlank: "Peppa practices learning new French _______.",
+        image: "assets/ep33_words.png",
+        emoji: "💬"
+      },
+      {
+        targetWord: "understand",
+        statement: "Soon the two friends understand each other",
+        words: ["Soon", "the", "two", "friends", "understand", "each", "other"],
+        distractors: ["frighten", "scare"],
+        sentenceWithBlank: "Soon the two friends _______ each other.",
+        image: "assets/ep33_understand.png",
+        emoji: "🤝"
+      },
+      {
+        targetWord: "show",
+        statement: "Delphine wants to show her favorite game",
+        words: ["Delphine", "wants", "to", "show", "her", "favorite", "game"],
+        distractors: ["hide", "lose"],
+        sentenceWithBlank: "Delphine wants to _______ her favorite game.",
+        image: "assets/ep33_show.png",
+        emoji: "✨"
+      }
+    ]
   }
 };
 
@@ -2722,6 +2862,96 @@ const phonicsDataMap = {
     targets: ["u", "e"],
     displayTemplate: "<span class='phonics-blank-slot' data-slot='0'>_</span> m b r <span class='phonics-blank-slot' data-slot='1'>_</span> l l a",
     distractors: ["o", "i"]
+  },
+  "playgroup": {
+    version: 2,
+    targets: ["a", "u"],
+    displayTemplate: "p l <span class='phonics-blank-slot' data-slot='0'>_</span> y g r o <span class='phonics-blank-slot' data-slot='1'>_</span> p",
+    distractors: ["e", "i"]
+  },
+  "pal": {
+    version: 2,
+    targets: ["a", "l"],
+    displayTemplate: "p <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["e", "d"]
+  },
+  "france": {
+    version: 2,
+    targets: ["a", "e"],
+    displayTemplate: "f r <span class='phonics-blank-slot' data-slot='0'>_</span> n c <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["o", "i"]
+  },
+  "donkey": {
+    version: 2,
+    targets: ["o", "e"],
+    displayTemplate: "d <span class='phonics-blank-slot' data-slot='0'>_</span> n k <span class='phonics-blank-slot' data-slot='1'>_</span> y",
+    distractors: ["a", "i"]
+  },
+  "zebra": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "z <span class='phonics-blank-slot' data-slot='0'>_</span> b r <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["i", "o"]
+  },
+  "address": {
+    version: 2,
+    targets: ["d", "s"],
+    displayTemplate: "a <span class='phonics-blank-slot' data-slot='0'>_</span> d r e <span class='phonics-blank-slot' data-slot='1'>_</span> s",
+    distractors: ["b", "t"]
+  },
+  "french": {
+    version: 2,
+    targets: ["e", "c"],
+    displayTemplate: "f r <span class='phonics-blank-slot' data-slot='0'>_</span> n <span class='phonics-blank-slot' data-slot='1'>_</span> h",
+    distractors: ["a", "k"]
+  },
+  "expert": {
+    version: 2,
+    targets: ["e", "p"],
+    displayTemplate: "<span class='phonics-blank-slot' data-slot='0'>_</span> x <span class='phonics-blank-slot' data-slot='1'>_</span> e r t",
+    distractors: ["i", "b"]
+  },
+  "mean": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "m <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> n",
+    distractors: ["o", "i"]
+  },
+  "princess": {
+    version: 2,
+    targets: ["i", "e"],
+    displayTemplate: "p r <span class='phonics-blank-slot' data-slot='0'>_</span> n c <span class='phonics-blank-slot' data-slot='1'>_</span> s s",
+    distractors: ["a", "o"]
+  },
+  "phone": {
+    version: 2,
+    targets: ["o", "e"],
+    displayTemplate: "p h <span class='phonics-blank-slot' data-slot='0'>_</span> n <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "i"]
+  },
+  "number": {
+    version: 2,
+    targets: ["u", "e"],
+    displayTemplate: "n <span class='phonics-blank-slot' data-slot='0'>_</span> m b <span class='phonics-blank-slot' data-slot='1'>_</span> r",
+    distractors: ["o", "a"]
+  },
+  "words": {
+    version: 2,
+    targets: ["o", "d"],
+    displayTemplate: "w <span class='phonics-blank-slot' data-slot='0'>_</span> r <span class='phonics-blank-slot' data-slot='1'>_</span> s",
+    distractors: ["a", "b"]
+  },
+  "understand": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "u n d <span class='phonics-blank-slot' data-slot='0'>_</span> r s t <span class='phonics-blank-slot' data-slot='1'>_</span> n d",
+    distractors: ["i", "o"]
+  },
+  "show": {
+    version: 2,
+    targets: ["o", "w"],
+    displayTemplate: "s h <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "m"]
   }
 };
 
@@ -3713,6 +3943,23 @@ const phonicsChineseExplanations = {
     collect: "收集 / 採集運送",
     salad: "沙拉 / 蔬菜沙拉",
     umbrella: "雨傘 / 遮雨傘"
+  },
+  ep33: {
+    playgroup: "遊戲班 / 幼兒遊戲組",
+    pal: "筆友 / 好夥伴",
+    france: "法國 / 法蘭西",
+    donkey: "驢子 / 小驢",
+    zebra: "斑馬 / 斑馬先生",
+    address: "住址 / 信件地址",
+    french: "法語 / 法國的",
+    expert: "專家 / 行家高手",
+    mean: "意思是 / 表示意味著",
+    princess: "公主 / 王國公主",
+    phone: "電話 / 電話機",
+    number: "號碼 / 數字號碼",
+    words: "單字 / 話語字詞",
+    understand: "理解 / 聽懂明白",
+    show: "展示 / 表現給人看"
   }
 };
 
