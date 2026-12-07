@@ -1,4 +1,4 @@
-# Global Vocabulary Registry (Episodes 1–33)
+# Global Vocabulary Registry (Episodes 1–34)
 
 | Episode | Title | Target Vocabulary Words (15) |
 | :--- | :--- | :--- |
@@ -31,5 +31,6 @@
 | Episode 31 | Episode 31: Cozy Bunny Burrow | `rabbit`, `stairs`, `scared`, `downstairs`, `drive`, `excited`, `carrot`, `burrow`, `tunnels`, `bedroom`, `window`, `nose`, `eat`, `delicious`, `favorite` |
 | Episode 32 | Episode 32: Woodland Nature Trail | `countryside`, `nature`, `trail`, `start`, `sign`, `forget`, `car`, `interesting`, `follow`, `quiet`, `binoculars`, `disgusting`, `collect`, `salad`, `umbrella` |
 | Episode 33 | Episode 33: Friendly Pen Pal Letter | `playgroup`, `pal`, `france`, `donkey`, `zebra`, `address`, `french`, `expert`, `mean`, `princess`, `phone`, `number`, `words`, `understand`, `show` |
+| Episode 34 | Episode 34: Cozy Attic Treasures | `voice`, `tidying`, `attic`, `keep`, `help`, `ladder`, `full`, `box`, `bottle`, `need`, `decide`, `case`, `record`, `dancing`, `dog` |
 
-**Total Active Vocabulary Items (Ep 1, Ep 6–33):** 446
+**Total Active Vocabulary Items (Ep 1, Ep 6–34):** 461

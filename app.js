@@ -1923,6 +1923,146 @@ const episodeData = {
         emoji: "✨"
       }
     ]
+  },
+  ep34: {
+    title: "Episode 34: Cozy Attic Treasures",
+    levels: [
+      {
+        targetWord: "voice",
+        statement: "Peppa hears Granny's cheerful voice upstairs",
+        words: ["Peppa", "hears", "Granny's", "cheerful", "voice", "upstairs"],
+        distractors: ["guitar", "whistle"],
+        sentenceWithBlank: "Peppa hears Granny's cheerful _______ upstairs.",
+        image: "assets/ep34_voice.png",
+        emoji: "🗣️"
+      },
+      {
+        targetWord: "tidying",
+        statement: "Granny and Grandpa are tidying up",
+        words: ["Granny", "and", "Grandpa", "are", "tidying", "up"],
+        distractors: ["sleeping", "hiding"],
+        sentenceWithBlank: "Granny and Grandpa are _______ up.",
+        image: "assets/ep34_tidying.png",
+        emoji: "🧹"
+      },
+      {
+        targetWord: "attic",
+        statement: "A cozy room in the attic",
+        words: ["A", "cozy", "room", "in", "the", "attic"],
+        distractors: ["garden", "kitchen"],
+        sentenceWithBlank: "A cozy room in the _______.",
+        image: "assets/ep34_attic.png",
+        emoji: "🏚️"
+      },
+      {
+        targetWord: "keep",
+        statement: "Grandparents keep old treasures up here",
+        words: ["Grandparents", "keep", "old", "treasures", "up", "here"],
+        distractors: ["break", "forget"],
+        sentenceWithBlank: "Grandparents _______ old treasures up here.",
+        image: "assets/ep34_keep.png",
+        emoji: "💝"
+      },
+      {
+        targetWord: "help",
+        statement: "The children come upstairs to help",
+        words: ["The", "children", "come", "upstairs", "to", "help"],
+        distractors: ["sleep", "cry"],
+        sentenceWithBlank: "The children come upstairs to _______.",
+        image: "assets/ep34_help.png",
+        emoji: "🤝"
+      },
+      {
+        targetWord: "ladder",
+        statement: "Granny pulls down a wooden ladder",
+        words: ["Granny", "pulls", "down", "a", "wooden", "ladder"],
+        distractors: ["pillow", "carpet"],
+        sentenceWithBlank: "Granny pulls down a wooden _______.",
+        image: "assets/ep34_ladder.png",
+        emoji: "🪜"
+      },
+      {
+        targetWord: "full",
+        statement: "The cozy attic is very full",
+        words: ["The", "cozy", "attic", "is", "very", "full"],
+        distractors: ["empty", "cold"],
+        sentenceWithBlank: "The cozy attic is very _______.",
+        image: "assets/ep34_full.png",
+        emoji: "📦"
+      },
+      {
+        targetWord: "box",
+        statement: "Grandpa opens a big cardboard box",
+        words: ["Grandpa", "opens", "a", "big", "cardboard", "box"],
+        distractors: ["cup", "spoon"],
+        sentenceWithBlank: "Grandpa opens a big cardboard _______.",
+        image: "assets/ep34_box.png",
+        emoji: "🗃️"
+      },
+      {
+        targetWord: "bottle",
+        statement: "A tiny ship inside a bottle",
+        words: ["A", "tiny", "ship", "inside", "a", "bottle"],
+        distractors: ["plate", "basket"],
+        sentenceWithBlank: "A tiny ship inside a _______.",
+        image: "assets/ep34_bottle.png",
+        emoji: "🍾"
+      },
+      {
+        targetWord: "need",
+        statement: "Grandpa says I need them all",
+        words: ["Grandpa", "says", "I", "need", "them", "all"],
+        distractors: ["drop", "sell"],
+        sentenceWithBlank: "Grandpa says I _______ them all.",
+        image: "assets/ep34_need.png",
+        emoji: "⛵"
+      },
+      {
+        targetWord: "decide",
+        statement: "The children help decide what stays",
+        words: ["The", "children", "help", "decide", "what", "stays"],
+        distractors: ["paint", "bake"],
+        sentenceWithBlank: "The children help _______ what stays.",
+        image: "assets/ep34_decide.png",
+        emoji: "🤔"
+      },
+      {
+        targetWord: "case",
+        statement: "Grandpa opens the old music case",
+        words: ["Grandpa", "opens", "the", "old", "music", "case"],
+        distractors: ["table", "curtain"],
+        sentenceWithBlank: "Grandpa opens the old music _______.",
+        image: "assets/ep34_case.png",
+        emoji: "🧳"
+      },
+      {
+        targetWord: "record",
+        statement: "Playing a classic round music record",
+        words: ["Playing", "a", "classic", "round", "music", "record"],
+        distractors: ["pencil", "ribbon"],
+        sentenceWithBlank: "Playing a classic round music _______.",
+        image: "assets/ep34_record.png",
+        emoji: "💿"
+      },
+      {
+        targetWord: "dancing",
+        statement: "Everyone is dancing to happy music",
+        words: ["Everyone", "is", "dancing", "to", "happy", "music"],
+        distractors: ["crying", "yawning"],
+        sentenceWithBlank: "Everyone is _______ to happy music.",
+        image: "assets/ep34_dancing.png",
+        emoji: "💃"
+      },
+      {
+        targetWord: "dog",
+        statement: "The funny song has a barking dog",
+        words: ["The", "funny", "song", "has", "a", "barking", "dog"],
+        distractors: ["fish", "frog"],
+        sentenceWithBlank: "The funny song has a barking _______.",
+        image: "assets/ep34_dog.png",
+        emoji: "🐶"
+      }
+    ]
   }
 };
 
@@ -2952,6 +3092,96 @@ const phonicsDataMap = {
     targets: ["o", "w"],
     displayTemplate: "s h <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span>",
     distractors: ["a", "m"]
+  },
+  "voice": {
+    version: 2,
+    targets: ["o", "i"],
+    displayTemplate: "v <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> c e",
+    distractors: ["a", "u"]
+  },
+  "tidying": {
+    version: 2,
+    targets: ["i", "y"],
+    displayTemplate: "t <span class='phonics-blank-slot' data-slot='0'>_</span> d <span class='phonics-blank-slot' data-slot='1'>_</span> i n g",
+    distractors: ["e", "a"]
+  },
+  "attic": {
+    version: 2,
+    targets: ["a", "i"],
+    displayTemplate: "<span class='phonics-blank-slot' data-slot='0'>_</span> t t <span class='phonics-blank-slot' data-slot='1'>_</span> c",
+    distractors: ["e", "o"]
+  },
+  "keep": {
+    version: 2,
+    targets: ["e", "p"],
+    displayTemplate: "k <span class='phonics-blank-slot' data-slot='0'>_</span> e <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "b"]
+  },
+  "help": {
+    version: 2,
+    targets: ["e", "p"],
+    displayTemplate: "h <span class='phonics-blank-slot' data-slot='0'>_</span> l <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "b"]
+  },
+  "ladder": {
+    version: 2,
+    targets: ["a", "e"],
+    displayTemplate: "l <span class='phonics-blank-slot' data-slot='0'>_</span> d d <span class='phonics-blank-slot' data-slot='1'>_</span> r",
+    distractors: ["o", "i"]
+  },
+  "full": {
+    version: 2,
+    targets: ["u", "l"],
+    displayTemplate: "f <span class='phonics-blank-slot' data-slot='0'>_</span> l <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["o", "t"]
+  },
+  "box": {
+    version: 2,
+    targets: ["o", "x"],
+    displayTemplate: "b <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "k"]
+  },
+  "bottle": {
+    version: 2,
+    targets: ["o", "e"],
+    displayTemplate: "b <span class='phonics-blank-slot' data-slot='0'>_</span> t t l <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "i"]
+  },
+  "need": {
+    version: 2,
+    targets: ["e", "d"],
+    displayTemplate: "n <span class='phonics-blank-slot' data-slot='0'>_</span> e <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "b"]
+  },
+  "decide": {
+    version: 2,
+    targets: ["e", "i"],
+    displayTemplate: "d <span class='phonics-blank-slot' data-slot='0'>_</span> c <span class='phonics-blank-slot' data-slot='1'>_</span> d e",
+    distractors: ["a", "o"]
+  },
+  "case": {
+    version: 2,
+    targets: ["a", "e"],
+    displayTemplate: "c <span class='phonics-blank-slot' data-slot='0'>_</span> s <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["o", "i"]
+  },
+  "record": {
+    version: 2,
+    targets: ["e", "o"],
+    displayTemplate: "r <span class='phonics-blank-slot' data-slot='0'>_</span> c <span class='phonics-blank-slot' data-slot='1'>_</span> r d",
+    distractors: ["a", "u"]
+  },
+  "dancing": {
+    version: 2,
+    targets: ["a", "i"],
+    displayTemplate: "d <span class='phonics-blank-slot' data-slot='0'>_</span> n c <span class='phonics-blank-slot' data-slot='1'>_</span> n g",
+    distractors: ["o", "e"]
+  },
+  "dog": {
+    version: 2,
+    targets: ["o", "g"],
+    displayTemplate: "d <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "t"]
   }
 };
 
@@ -3960,6 +4190,23 @@ const phonicsChineseExplanations = {
     words: "單字 / 話語字詞",
     understand: "理解 / 聽懂明白",
     show: "展示 / 表現給人看"
+  },
+  ep34: {
+    voice: "聲音 / 嗓音說話聲",
+    tidying: "整理 / 收拾打掃",
+    attic: "閣樓 / 頂樓儲藏室",
+    keep: "保留 / 保存留著",
+    help: "幫忙 / 協助幫助",
+    ladder: "梯子 / 木梯階梯",
+    full: "滿滿的 / 裝滿塞滿的",
+    box: "箱子 / 盒子紙箱",
+    bottle: "瓶子 / 玻璃瓶",
+    need: "需要 / 必須留著",
+    decide: "決定 / 挑選做決定",
+    case: "箱盒 / 手提盒外箱",
+    record: "唱片 / 黑膠唱片",
+    dancing: "跳舞 / 隨音樂起舞",
+    dog: "小狗 / 狗狗犬隻"
   }
 };
 
