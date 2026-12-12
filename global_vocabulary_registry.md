@@ -1,4 +1,4 @@
-# Global Vocabulary Registry (Episodes 1–34)
+# Global Vocabulary Registry (Episodes 1–35)
 
 | Episode | Title | Target Vocabulary Words (15) |
 | :--- | :--- | :--- |
@@ -32,5 +32,6 @@
 | Episode 32 | Episode 32: Woodland Nature Trail | `countryside`, `nature`, `trail`, `start`, `sign`, `forget`, `car`, `interesting`, `follow`, `quiet`, `binoculars`, `disgusting`, `collect`, `salad`, `umbrella` |
 | Episode 33 | Episode 33: Friendly Pen Pal Letter | `playgroup`, `pal`, `france`, `donkey`, `zebra`, `address`, `french`, `expert`, `mean`, `princess`, `phone`, `number`, `words`, `understand`, `show` |
 | Episode 34 | Episode 34: Cozy Attic Treasures | `voice`, `tidying`, `attic`, `keep`, `help`, `ladder`, `full`, `box`, `bottle`, `need`, `decide`, `case`, `record`, `dancing`, `dog` |
+| Episode 35 | Episode 35: Best Friends Make Up | `sheep`, `win`, `again`, `cheat`, `spaghetti`, `miss`, `call`, `sorry`, `playground`, `pony`, `seesaw`, `golf`, `elephant`, `count`, `together` |
 
-**Total Active Vocabulary Items (Ep 1, Ep 6–34):** 461
+**Total Active Vocabulary Items (Ep 1, Ep 6–35):** 476

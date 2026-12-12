@@ -2063,6 +2063,146 @@ const episodeData = {
         emoji: "🐶"
       }
     ]
+  },
+  ep35: {
+    title: "Episode 35: Best Friends Make Up",
+    levels: [
+      {
+        targetWord: "sheep",
+        statement: "Peppa plays cards with Suzy Sheep",
+        words: ["Peppa", "plays", "cards", "with", "Suzy", "Sheep"],
+        distractors: ["Bear", "Duck"],
+        sentenceWithBlank: "Peppa plays cards with Suzy _______.",
+        image: "assets/ep35_sheep.png",
+        emoji: "🐑"
+      },
+      {
+        targetWord: "win",
+        statement: "Suzy cheers when she can win",
+        words: ["Suzy", "cheers", "when", "she", "can", "win"],
+        distractors: ["sleep", "fall"],
+        sentenceWithBlank: "Suzy cheers when she can _______.",
+        image: "assets/ep35_win.png",
+        emoji: "🏆"
+      },
+      {
+        targetWord: "again",
+        statement: "Suzy wins the card game again",
+        words: ["Suzy", "wins", "the", "card", "game", "again"],
+        distractors: ["never", "under"],
+        sentenceWithBlank: "Suzy wins the card game _______.",
+        image: "assets/ep35_again.png",
+        emoji: "🔁"
+      },
+      {
+        targetWord: "cheat",
+        statement: "Friends should never cheat at games",
+        words: ["Friends", "should", "never", "cheat", "at", "games"],
+        distractors: ["smile", "laugh"],
+        sentenceWithBlank: "Friends should never _______ at games.",
+        image: "assets/ep35_cheat.png",
+        emoji: "👀"
+      },
+      {
+        targetWord: "spaghetti",
+        statement: "Daddy Pig cooks yummy warm spaghetti",
+        words: ["Daddy", "Pig", "cooks", "yummy", "warm", "spaghetti"],
+        distractors: ["icecream", "apple"],
+        sentenceWithBlank: "Daddy Pig cooks yummy warm _______.",
+        image: "assets/ep35_spaghetti.png",
+        emoji: "🍝"
+      },
+      {
+        targetWord: "miss",
+        statement: "Peppa starts to miss her friend",
+        words: ["Peppa", "starts", "to", "miss", "her", "friend"],
+        distractors: ["push", "drop"],
+        sentenceWithBlank: "Peppa starts to _______ her friend.",
+        image: "assets/ep35_miss.png",
+        emoji: "💭"
+      },
+      {
+        targetWord: "call",
+        statement: "Mummy helps make a phone call",
+        words: ["Mummy", "helps", "make", "a", "phone", "call"],
+        distractors: ["cake", "hat"],
+        sentenceWithBlank: "Mummy helps make a phone _______.",
+        image: "assets/ep35_call.png",
+        emoji: "📞"
+      },
+      {
+        targetWord: "sorry",
+        statement: "Good friends know to say sorry",
+        words: ["Good", "friends", "know", "to", "say", "sorry"],
+        distractors: ["angry", "noisy"],
+        sentenceWithBlank: "Good friends know to say _______.",
+        image: "assets/ep35_sorry.png",
+        emoji: "💐"
+      },
+      {
+        targetWord: "playground",
+        statement: "All the children play at the playground",
+        words: ["All", "the", "children", "play", "at", "the", "playground"],
+        distractors: ["bedroom", "kitchen"],
+        sentenceWithBlank: "All the children play at the _______.",
+        image: "assets/ep35_playground.png",
+        emoji: "🛝"
+      },
+      {
+        targetWord: "pony",
+        statement: "Pedro Pony rides the spinning roundabout",
+        words: ["Pedro", "Pony", "rides", "the", "spinning", "roundabout"],
+        distractors: ["Turtle", "Frog"],
+        sentenceWithBlank: "Pedro _______ rides the spinning roundabout.",
+        image: "assets/ep35_pony.png",
+        emoji: "🐴"
+      },
+      {
+        targetWord: "seesaw",
+        statement: "George plays on the wooden seesaw",
+        words: ["George", "plays", "on", "the", "wooden", "seesaw"],
+        distractors: ["pillow", "carpet"],
+        sentenceWithBlank: "George plays on the wooden _______.",
+        image: "assets/ep35_seesaw.png",
+        emoji: "⚖️"
+      },
+      {
+        targetWord: "golf",
+        statement: "Peppa plays mini golf by herself",
+        words: ["Peppa", "plays", "mini", "golf", "by", "herself"],
+        distractors: ["drum", "flute"],
+        sentenceWithBlank: "Peppa plays mini _______ by herself.",
+        image: "assets/ep35_golf.png",
+        emoji: "⛳"
+      },
+      {
+        targetWord: "elephant",
+        statement: "Emily Elephant arrives at the park",
+        words: ["Emily", "Elephant", "arrives", "at", "the", "park"],
+        distractors: ["Kitten", "Mouse"],
+        sentenceWithBlank: "Emily _______ arrives at the park.",
+        image: "assets/ep35_elephant.png",
+        emoji: "🐘"
+      },
+      {
+        targetWord: "count",
+        statement: "Mummy starts to count to three",
+        words: ["Mummy", "starts", "to", "count", "to", "three"],
+        distractors: ["climb", "paint"],
+        sentenceWithBlank: "Mummy starts to _______ to three.",
+        image: "assets/ep35_count.png",
+        emoji: "🔢"
+      },
+      {
+        targetWord: "together",
+        statement: "Best friends love playing together happily",
+        words: ["Best", "friends", "love", "playing", "together", "happily"],
+        distractors: ["alone", "sadly"],
+        sentenceWithBlank: "Best friends love playing _______ happily.",
+        image: "assets/ep35_together.png",
+        emoji: "🤝"
+      }
+    ]
   }
 };
 
@@ -3182,6 +3322,96 @@ const phonicsDataMap = {
     targets: ["o", "g"],
     displayTemplate: "d <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span>",
     distractors: ["a", "t"]
+  },
+  "sheep": {
+    version: 2,
+    targets: ["e", "p"],
+    displayTemplate: "s h <span class='phonics-blank-slot' data-slot='0'>_</span> e <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "b"]
+  },
+  "win": {
+    version: 2,
+    targets: ["i", "n"],
+    displayTemplate: "w <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["e", "m"]
+  },
+  "again": {
+    version: 2,
+    targets: ["a", "i"],
+    displayTemplate: "a g <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> n",
+    distractors: ["e", "o"]
+  },
+  "cheat": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "c h <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> t",
+    distractors: ["o", "i"]
+  },
+  "spaghetti": {
+    version: 2,
+    targets: ["a", "e"],
+    displayTemplate: "s p <span class='phonics-blank-slot' data-slot='0'>_</span> g h <span class='phonics-blank-slot' data-slot='1'>_</span> t t i",
+    distractors: ["o", "u"]
+  },
+  "miss": {
+    version: 2,
+    targets: ["i", "s"],
+    displayTemplate: "m <span class='phonics-blank-slot' data-slot='0'>_</span> s <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "t"]
+  },
+  "call": {
+    version: 2,
+    targets: ["a", "l"],
+    displayTemplate: "c <span class='phonics-blank-slot' data-slot='0'>_</span> l <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["o", "t"]
+  },
+  "sorry": {
+    version: 2,
+    targets: ["o", "y"],
+    displayTemplate: "s <span class='phonics-blank-slot' data-slot='0'>_</span> r r <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "e"]
+  },
+  "playground": {
+    version: 2,
+    targets: ["a", "o"],
+    displayTemplate: "p l <span class='phonics-blank-slot' data-slot='0'>_</span> y g r <span class='phonics-blank-slot' data-slot='1'>_</span> u n d",
+    distractors: ["e", "i"]
+  },
+  "pony": {
+    version: 2,
+    targets: ["o", "y"],
+    displayTemplate: "p <span class='phonics-blank-slot' data-slot='0'>_</span> n <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "e"]
+  },
+  "seesaw": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "s <span class='phonics-blank-slot' data-slot='0'>_</span> e s <span class='phonics-blank-slot' data-slot='1'>_</span> w",
+    distractors: ["o", "i"]
+  },
+  "golf": {
+    version: 2,
+    targets: ["o", "f"],
+    displayTemplate: "g <span class='phonics-blank-slot' data-slot='0'>_</span> l <span class='phonics-blank-slot' data-slot='1'>_</span>",
+    distractors: ["a", "p"]
+  },
+  "elephant": {
+    version: 2,
+    targets: ["e", "a"],
+    displayTemplate: "<span class='phonics-blank-slot' data-slot='0'>_</span> l e p h <span class='phonics-blank-slot' data-slot='1'>_</span> n t",
+    distractors: ["o", "i"]
+  },
+  "count": {
+    version: 2,
+    targets: ["o", "u"],
+    displayTemplate: "c <span class='phonics-blank-slot' data-slot='0'>_</span> <span class='phonics-blank-slot' data-slot='1'>_</span> n t",
+    distractors: ["a", "e"]
+  },
+  "together": {
+    version: 2,
+    targets: ["o", "e"],
+    displayTemplate: "t <span class='phonics-blank-slot' data-slot='0'>_</span> g <span class='phonics-blank-slot' data-slot='1'>_</span> t h e r",
+    distractors: ["a", "i"]
   }
 };
 
@@ -4207,6 +4437,23 @@ const phonicsChineseExplanations = {
     record: "唱片 / 黑膠唱片",
     dancing: "跳舞 / 隨音樂起舞",
     dog: "小狗 / 狗狗犬隻"
+  },
+  ep35: {
+    sheep: "綿羊 / 小綿羊",
+    win: "獲勝 / 贏得比賽",
+    again: "再一次 / 又再次",
+    cheat: "作弊 / 耍賴不守規矩",
+    spaghetti: "義大利麵 / 長條麵",
+    miss: "想念 / 思念懷念",
+    call: "打電話 / 電話通話",
+    sorry: "對不起 / 抱歉賠不是",
+    playground: "遊樂場 / 兒童遊戲區",
+    pony: "小馬 / 矮種小馬",
+    seesaw: "蹺蹺板 / 翹翹板",
+    golf: "高爾夫球 / 迷你高爾夫",
+    elephant: "大象 / 小象",
+    count: "數數 / 計算數字",
+    together: "一起 / 共同結伴"
   }
 };
 
