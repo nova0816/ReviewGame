@@ -26,8 +26,8 @@ window.onNextLevelClick = function() {
 window.onStageTabClick = function(diff) {
   try { playSound('click'); } catch (e) {}
   currentLevelIndex = 0;
-  phonicsAttemptsLeft = 20;
-  phonicsHintsLeft = 3;
+  phonicsAttemptsLeft = (typeof getMaxPhonicsErrors === 'function') ? getMaxPhonicsErrors() : 20;
+  phonicsHintsLeft = (typeof getMaxPhonicsHints === 'function') ? getMaxPhonicsHints() : 3;
   orderHintsLeft = 10;
   setDifficulty(diff);
   
@@ -3844,11 +3844,24 @@ function isPhonicsEp26Plus() {
   return !isNaN(num) && num >= 26;
 }
 
+function isPhonicsEp36Plus() {
+  const num = parseInt((currentEpisodeKey || '').replace('ep', ''), 10);
+  return !isNaN(num) && num >= 36;
+}
+
+function getMaxPhonicsErrors() {
+  return isPhonicsEp36Plus() ? 25 : MAX_PHONICS_ERRORS;
+}
+
+function getMaxPhonicsHints() {
+  return isPhonicsEp36Plus() ? 6 : MAX_PHONICS_HINTS;
+}
+
 function updatePhonicsAttemptsBadge(isV2) {
   if (phonicsAttemptsBadge) {
     if (isV2) {
       phonicsAttemptsBadge.style.display = 'inline-flex';
-      phonicsAttemptsBadge.textContent = `Attempts Left: ${phonicsAttemptsLeft} / ${MAX_PHONICS_ERRORS} ❤️`;
+      phonicsAttemptsBadge.textContent = `Attempts Left: ${phonicsAttemptsLeft} / ${getMaxPhonicsErrors()} ❤️`;
     } else {
       phonicsAttemptsBadge.style.display = 'none';
     }
@@ -3898,8 +3911,8 @@ function selectEpisode(epKey) {
   levels = episodeData[epKey].levels;
   listenOrder = [];
   selectedEpisodeTitle.textContent = episodeData[epKey].title;
-  phonicsAttemptsLeft = MAX_PHONICS_ERRORS;
-  phonicsHintsLeft = MAX_PHONICS_HINTS;
+  phonicsAttemptsLeft = getMaxPhonicsErrors();
+  phonicsHintsLeft = getMaxPhonicsHints();
   orderHintsLeft = MAX_ORDER_HINTS;
   renderLevelGrid();
 }
@@ -5113,9 +5126,9 @@ function renderPhonicsV2(currentLevel, info) {
 
         if (phonicsAttemptsLeft <= 0) {
           setTimeout(() => {
-            alert("Oh no! You've used all 20 attempts. Restarting Episode Phonics challenge! 💪");
-            phonicsAttemptsLeft = MAX_PHONICS_ERRORS;
-            phonicsHintsLeft = MAX_PHONICS_HINTS;
+            alert(`Oh no! You've used all ${getMaxPhonicsErrors()} attempts. Restarting Episode Phonics challenge! 💪`);
+            phonicsAttemptsLeft = getMaxPhonicsErrors();
+            phonicsHintsLeft = getMaxPhonicsHints();
             currentLevelIndex = 0;
             initLevel();
           }, 400);
@@ -5251,8 +5264,8 @@ victoryMenuBtn.addEventListener('click', () => {
 // Reset Game
 function resetGame() {
   matchMistakeCount = 0;
-  phonicsAttemptsLeft = MAX_PHONICS_ERRORS;
-  phonicsHintsLeft = MAX_PHONICS_HINTS;
+  phonicsAttemptsLeft = getMaxPhonicsErrors();
+  phonicsHintsLeft = getMaxPhonicsHints();
   orderHintsLeft = MAX_ORDER_HINTS;
   currentLevelIndex = 0;
   score = 0;

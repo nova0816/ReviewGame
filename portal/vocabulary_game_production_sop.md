@@ -106,9 +106,9 @@ Before revising game source code for an episode:
      - **4 Lowercase Letter Choices:** Player picks from 4 choices (2 targets + 2 distractors), all presented in lowercase.
      - **Explicit 'Confirm ✓' Button:** Validates the two selected letters.
      - **Persistent Wrong Highlighting & Tap-to-Clear:** Incorrect answers highlight wrong slot(s) in red (`#e53935` border, `#ffebee` background) accompanied by *"👆 Tap the red letters above (or cards below) to clear them!"*.
-     - **20-Error Episode Cap:** Mistake counter (`Attempts Left: 20 / 20 ❤️`) caps total mistakes per episode at 20 before resetting.
+     - **Episode Attempt Cap (`20` for Ep 23–35; `25` for Ep 36+):** Mistake counter (`Attempts Left: 25 / 25 ❤️` for Ep 36+ via `getMaxPhonicsErrors()`) caps total mistakes per episode before resetting.
      - **Traditional Chinese Explanations (Ep 24+):** Displays multi-meaning slash-separated `繁體中文釋義` visually upon level completion (no Chinese TTS).
-     - **Scaffolding (Ep 26+):** Partial-correct feedback (`"letter {x} is correct! 😊"`, green for right slot / red for wrong slot) and top 3-chance Hint button (`💡 Hint (3 left)`) eliminating both distractor letter cards.
+     - **Scaffolding (Ep 26+; Expanded Quotas Ep 36+):** Partial-correct feedback (`"letter {x} is correct! 😊"`, green for right slot / red for wrong slot) and top Hint button eliminating both distractor letter cards (`3` hints/episode for Ep 26–35; **`6` hints/episode for Ep 36+** via `getMaxPhonicsHints()`).
    - **Single-Word Heteronym TTS Protection (All Stages):**
      - Isolated single-word speech routes through `resolveSpokenText()` (checking per-level `ttsOverrides` first, then global `singleWordTtsMap`, e.g., `"live": "Liv"`, `"lives": "Liv's"`, `"read": "reed"`), while full multi-word sentences speak unmodified so browser TTS resolves context naturally.
      - Run `python tools/audit_heteronyms.py {ep_id}` before every release.
