@@ -12,6 +12,7 @@ window.onMenuClick = function() {
   if (gmContainer) gmContainer.classList.add('hidden');
   if (stScr) stScr.classList.remove('hidden');
   if (typeof renderLevelGrid === 'function') renderLevelGrid();
+  if (typeof cancelChainedSpeech === 'function') cancelChainedSpeech();
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
@@ -3544,24 +3545,68 @@ function playSound(type) {
 }
 
 // Text-to-Speech synthesis
+let listenSentenceTimer = null;
+let speechSequenceToken = 0;
+
+function cancelChainedSpeech() {
+  speechSequenceToken++;
+  if (listenSentenceTimer) {
+    clearTimeout(listenSentenceTimer);
+    listenSentenceTimer = null;
+  }
+}
+
+function createEnglishUtterance(text, slow = false) {
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = slow ? 0.65 : 0.8;
+  utterance.pitch = 1.1;
+
+  const voices = window.speechSynthesis.getVoices();
+  const englishVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google')) ||
+                       voices.find(v => v.lang.startsWith('en') && v.name.includes('Natural')) ||
+                       voices.find(v => v.lang.startsWith('en'));
+  if (englishVoice) {
+    utterance.voice = englishVoice;
+  }
+  return utterance;
+}
+
 function speak(text, slow = false) {
+  cancelChainedSpeech();
   if (soundMuted) return;
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.rate = slow ? 0.65 : 0.8;
-    utterance.pitch = 1.1;
-    
-    const voices = window.speechSynthesis.getVoices();
-    const englishVoice = voices.find(v => v.lang.startsWith('en') && v.name.includes('Google')) ||
-                         voices.find(v => v.lang.startsWith('en') && v.name.includes('Natural')) ||
-                         voices.find(v => v.lang.startsWith('en'));
-    if (englishVoice) {
-      utterance.voice = englishVoice;
-    }
+    const utterance = createEnglishUtterance(text, slow);
     window.speechSynthesis.speak(utterance);
   }
+}
+
+function speakWordThenSentence(word, statement) {
+  cancelChainedSpeech();
+  if (soundMuted) return;
+  if (!('speechSynthesis' in window)) return;
+
+  const myToken = speechSequenceToken;
+  window.speechSynthesis.cancel();
+  const wordUtterance = createEnglishUtterance(word, false);
+
+  if (statement && statement.trim()) {
+    let sentenceQueued = false;
+    const queueSentence = () => {
+      if (sentenceQueued || myToken !== speechSequenceToken || soundMuted) return;
+      sentenceQueued = true;
+      listenSentenceTimer = setTimeout(() => {
+        if (myToken !== speechSequenceToken || soundMuted) return;
+        const sentenceUtterance = createEnglishUtterance(statement, false);
+        window.speechSynthesis.speak(sentenceUtterance);
+      }, 500);
+    };
+    wordUtterance.onend = queueSentence;
+    wordUtterance.onerror = queueSentence;
+  }
+
+  window.speechSynthesis.speak(wordUtterance);
 }
 
 if ('speechSynthesis' in window) {
@@ -3698,7 +3743,6 @@ const listenMain = document.getElementById('listenMain');
 const listenGrid = document.getElementById('listenGrid');
 const listenReplayBtn = document.getElementById('listenReplayBtn');
 const listenReplayLabel = document.getElementById('listenReplayLabel');
-const listenSentenceBtn = document.getElementById('listenSentenceBtn');
 const listenMessageBanner = document.getElementById('listenMessageBanner');
 const listenMessageText = document.getElementById('listenMessageText');
 const listenNextLevelBtn = document.getElementById('listenNextLevelBtn');
@@ -3987,6 +4031,7 @@ function renderListenStage() {
       if (lvlIndex === activeIdx) {
         // Correct choice!
         isCurrentLevelSolved = true;
+        cancelChainedSpeech();
         score += 10;
         scoreValue.textContent = score;
         card.classList.add('correct');
@@ -4053,13 +4098,8 @@ function initLevel() {
     if (phonicsMain) phonicsMain.classList.add('hidden');
     if (listenMain) listenMain.classList.remove('hidden');
 
-    // Episode 33+: show full sentence audio button & label Word vs Sentence clearly
-    if (isListenEp33Plus()) {
-      if (listenReplayLabel) listenReplayLabel.textContent = "Hear Word!";
-      if (listenSentenceBtn) listenSentenceBtn.classList.remove('hidden');
-    } else {
-      if (listenReplayLabel) listenReplayLabel.textContent = "Hear It!";
-      if (listenSentenceBtn) listenSentenceBtn.classList.add('hidden');
+    if (listenReplayLabel) {
+      listenReplayLabel.textContent = isListenEp33Plus() ? "Hear Word!" : "Hear It!";
     }
     
     const distractors = getRandomListenDistractors(activeIdx);
@@ -4069,7 +4109,11 @@ function initLevel() {
     
     if (listenAutoSpeakTimer) clearTimeout(listenAutoSpeakTimer);
     listenAutoSpeakTimer = setTimeout(() => {
-      speak(currentLevel.targetWord);
+      if (isListenEp33Plus()) {
+        speakWordThenSentence(currentLevel.targetWord, currentLevel.statement);
+      } else {
+        speak(currentLevel.targetWord);
+      }
     }, 500);
   } else if (currentDifficulty === 'match') {
     if (gameMain) gameMain.classList.add('hidden');
@@ -4308,18 +4352,12 @@ speakPhraseBtn.addEventListener('click', () => {
 listenReplayBtn.addEventListener('click', () => {
   playSound('click');
   const currentLevel = levels[getActiveLevelIndex()];
-  speak(currentLevel.targetWord);
+  if (isListenEp33Plus()) {
+    speakWordThenSentence(currentLevel.targetWord, currentLevel.statement);
+  } else {
+    speak(currentLevel.targetWord);
+  }
 });
-
-if (listenSentenceBtn) {
-  listenSentenceBtn.addEventListener('click', () => {
-    playSound('click');
-    const currentLevel = levels[getActiveLevelIndex()];
-    if (currentLevel && currentLevel.statement) {
-      speak(currentLevel.statement);
-    }
-  });
-}
 
 
 // Traditional Chinese Explanations (繁體中文釋義) for Phonics Stage (Episode 24 onwards)
@@ -4909,6 +4947,7 @@ function handleNextLevel() {
   isNavigatingNextLevel = true;
   setTimeout(() => { isNavigatingNextLevel = false; }, 400);
 
+  cancelChainedSpeech();
   playSound('click');
   currentLevelIndex++;
   
@@ -4960,6 +4999,7 @@ soundToggle.addEventListener('click', () => {
   if (soundMuted) {
     soundOnIcon.classList.add('hidden');
     soundOffIcon.classList.remove('hidden');
+    cancelChainedSpeech();
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -5010,6 +5050,7 @@ menuBtn.addEventListener('click', () => {
   gameContainer.classList.add('hidden');
   startScreen.classList.remove('hidden');
   renderLevelGrid();
+  cancelChainedSpeech();
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }

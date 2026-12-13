@@ -1448,30 +1448,7 @@ body {
   text-decoration: line-through !important;
 }
 
-/* Listen Stage Controls & Shuffled Launch Card (Episode 33+) */
-.listen-audio-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-}
-
-.speak-btn-sentence {
-  border-color: #2980b9;
-  color: #2980b9;
-  box-shadow: 0 6px 0 #2980b9;
-}
-
-.speak-btn-sentence:hover {
-  background: #2980b9;
-  color: #ffffff;
-}
-
-.speak-btn-sentence:active {
-  box-shadow: 0 3px 0 #2980b9;
-}
-
+/* Listen Stage Shuffled Launch Card (Episode 33+) */
 .listen-shuffle-card {
   grid-column: 1 / -1;
   background: linear-gradient(135deg, #ebf5fb 0%, #d6eaf8 100%);
