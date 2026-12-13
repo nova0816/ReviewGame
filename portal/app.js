@@ -11,6 +11,7 @@ window.onMenuClick = function() {
   const stScr = document.getElementById('startScreen');
   if (gmContainer) gmContainer.classList.add('hidden');
   if (stScr) stScr.classList.remove('hidden');
+  if (typeof renderLevelGrid === 'function') renderLevelGrid();
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
@@ -55,7 +56,12 @@ window.onEpisodeCardClick = function(epKey) {
 
 window.onLevelCardClick = function(index) {
   try { playSound('click'); } catch (e) {}
-  currentLevelIndex = index;
+  if (currentDifficulty === 'listen' && typeof isListenEp33Plus === 'function' && isListenEp33Plus()) {
+    currentLevelIndex = 0;
+    buildListenOrder();
+  } else {
+    currentLevelIndex = index;
+  }
   const stScr = document.getElementById('startScreen');
   const gmContainer = document.getElementById('gameContainer');
   if (stScr) stScr.classList.add('hidden');
@@ -3691,9 +3697,35 @@ const interactionTitle = document.getElementById('interactionTitle');
 const listenMain = document.getElementById('listenMain');
 const listenGrid = document.getElementById('listenGrid');
 const listenReplayBtn = document.getElementById('listenReplayBtn');
+const listenReplayLabel = document.getElementById('listenReplayLabel');
+const listenSentenceBtn = document.getElementById('listenSentenceBtn');
 const listenMessageBanner = document.getElementById('listenMessageBanner');
 const listenMessageText = document.getElementById('listenMessageText');
 const listenNextLevelBtn = document.getElementById('listenNextLevelBtn');
+
+// Listen Stage Shuffled Order State (Episode 33+)
+let listenOrder = [];
+let listenAutoSpeakTimer = null;
+
+function isListenEp33Plus() {
+  const num = parseInt((currentEpisodeKey || '').replace('ep', ''), 10);
+  return !isNaN(num) && num >= 33;
+}
+
+function buildListenOrder() {
+  const indices = levels.map((_, i) => i);
+  listenOrder = shuffle(indices);
+}
+
+function getActiveLevelIndex() {
+  if (currentDifficulty === 'listen' && isListenEp33Plus()) {
+    if (listenOrder.length !== levels.length) {
+      buildListenOrder();
+    }
+    return listenOrder[currentLevelIndex] !== undefined ? listenOrder[currentLevelIndex] : currentLevelIndex;
+  }
+  return currentLevelIndex;
+}
 const diffMatch = document.getElementById('diffMatch');
 const matchMain = document.getElementById('matchMain');
 const matchMistakesBadge = document.getElementById('matchMistakesBadge');
@@ -3773,6 +3805,7 @@ function shuffle(array) {
 function selectEpisode(epKey) {
   currentEpisodeKey = epKey;
   levels = episodeData[epKey].levels;
+  listenOrder = [];
   selectedEpisodeTitle.textContent = episodeData[epKey].title;
   phonicsAttemptsLeft = MAX_PHONICS_ERRORS;
   phonicsHintsLeft = MAX_PHONICS_HINTS;
@@ -3783,6 +3816,24 @@ function selectEpisode(epKey) {
 function renderLevelGrid() {
   if (!levelGrid) return;
   levelGrid.innerHTML = '';
+
+  // Episode 33+ Listen Stage: hide ordered word list to prevent sequence memorization
+  if (currentDifficulty === 'listen' && isListenEp33Plus()) {
+    const shuffleCard = document.createElement('button');
+    shuffleCard.className = 'listen-shuffle-card';
+    shuffleCard.setAttribute('aria-label', 'Start Shuffled Listen Challenge');
+    shuffleCard.innerHTML = `
+      <span style="font-size: 40px;">🎲🎧</span>
+      <span class="listen-shuffle-title">Start Shuffled Listen Challenge</span>
+      <span class="listen-shuffle-desc">All ${levels.length} words play in a fresh random order every time!</span>
+    `;
+    shuffleCard.addEventListener('click', () => {
+      onLevelCardClick(0);
+    });
+    levelGrid.appendChild(shuffleCard);
+    return;
+  }
+
   levels.forEach((level, index) => {
     const card = document.createElement('button');
     card.className = 'level-card';
@@ -3898,7 +3949,8 @@ function renderMatchStage() {
 }
 
 function renderListenStage() {
-  const currentLevel = levels[currentLevelIndex];
+  const activeIdx = getActiveLevelIndex();
+  const currentLevel = levels[activeIdx];
   listenGrid.innerHTML = '';
   
   listenMessageBanner.classList.add('hidden');
@@ -3932,7 +3984,7 @@ function renderListenStage() {
     card.addEventListener('click', () => {
       if (isCurrentLevelSolved) return;
       
-      if (lvlIndex === currentLevelIndex) {
+      if (lvlIndex === activeIdx) {
         // Correct choice!
         isCurrentLevelSolved = true;
         score += 10;
@@ -3976,7 +4028,8 @@ function renderListenStage() {
 // Initialize Level
 function initLevel() {
   if (!levels || !levels[currentLevelIndex]) return;
-  const currentLevel = levels[currentLevelIndex];
+  const activeIdx = getActiveLevelIndex();
+  const currentLevel = levels[activeIdx];
   isCurrentLevelSolved = false;
   selectedWords = [];
   
@@ -3999,13 +4052,23 @@ function initLevel() {
     if (matchMain) matchMain.classList.add('hidden');
     if (phonicsMain) phonicsMain.classList.add('hidden');
     if (listenMain) listenMain.classList.remove('hidden');
+
+    // Episode 33+: show full sentence audio button & label Word vs Sentence clearly
+    if (isListenEp33Plus()) {
+      if (listenReplayLabel) listenReplayLabel.textContent = "Hear Word!";
+      if (listenSentenceBtn) listenSentenceBtn.classList.remove('hidden');
+    } else {
+      if (listenReplayLabel) listenReplayLabel.textContent = "Hear It!";
+      if (listenSentenceBtn) listenSentenceBtn.classList.add('hidden');
+    }
     
-    const distractors = getRandomListenDistractors(currentLevelIndex);
-    listenChoicesMemo = shuffle([currentLevelIndex, ...distractors]);
+    const distractors = getRandomListenDistractors(activeIdx);
+    listenChoicesMemo = shuffle([activeIdx, ...distractors]);
     
     renderListenStage();
     
-    setTimeout(() => {
+    if (listenAutoSpeakTimer) clearTimeout(listenAutoSpeakTimer);
+    listenAutoSpeakTimer = setTimeout(() => {
       speak(currentLevel.targetWord);
     }, 500);
   } else if (currentDifficulty === 'match') {
@@ -4244,9 +4307,19 @@ speakPhraseBtn.addEventListener('click', () => {
 
 listenReplayBtn.addEventListener('click', () => {
   playSound('click');
-  const currentLevel = levels[currentLevelIndex];
+  const currentLevel = levels[getActiveLevelIndex()];
   speak(currentLevel.targetWord);
 });
+
+if (listenSentenceBtn) {
+  listenSentenceBtn.addEventListener('click', () => {
+    playSound('click');
+    const currentLevel = levels[getActiveLevelIndex()];
+    if (currentLevel && currentLevel.statement) {
+      speak(currentLevel.statement);
+    }
+  });
+}
 
 
 // Traditional Chinese Explanations (繁體中文釋義) for Phonics Stage (Episode 24 onwards)
@@ -4936,6 +5009,7 @@ menuBtn.addEventListener('click', () => {
   playSound('click');
   gameContainer.classList.add('hidden');
   startScreen.classList.remove('hidden');
+  renderLevelGrid();
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
@@ -4955,6 +5029,9 @@ function resetGame() {
   phonicsHintsLeft = MAX_PHONICS_HINTS;
   currentLevelIndex = 0;
   score = 0;
+  if (currentDifficulty === 'listen' && isListenEp33Plus()) {
+    buildListenOrder();
+  }
   victoryModal.classList.add('hidden');
   initLevel();
   
@@ -4970,6 +5047,10 @@ playAgainBtn.addEventListener('click', () => {
 // Difficulty Tab Switcher (Bulletproof Inline DOM Highlighting)
 function setDifficulty(diff) {
   currentDifficulty = diff;
+  if (diff === 'listen' && isListenEp33Plus()) {
+    buildListenOrder();
+  }
+  renderLevelGrid();
   
   const stageStyles = {
     easy: { bg: "#e8f8f5", border: "#2ecc71", color: "#27ae60", shadow: "0 4px 0 #2ecc71" },
