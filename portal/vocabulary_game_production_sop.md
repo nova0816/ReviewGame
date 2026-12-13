@@ -37,11 +37,14 @@ To ensure words are 100% authentic to the video episode while remaining age-appr
    - **Image Semantic Meaning Audit & Zero-Duplicate Check Mandate (Rule 10):** Every episode's images MUST undergo automated and visual semantic audits before release. Run `python tools/audit_images.py {ep_id}` to verify: (1) no images are byte-identical copies or placeholders borrowed from other episodes/levels, (2) image paths strictly belong to `{ep_id}`, and (3) every image accurately depicts the specific statement and meaning of the level's sentence (e.g. for `table` in *"Put newspaper on the table"*, the image must depict laying newspaper on a table, never a bedroom or unrelated scene; for `brown`, the image must illustrate mixing paints to make brown, not a plain green canvas).
 
 3. **Curate 15 Target Vocabulary Items:**
-   - Target Word (CEFR A1/A2 directly from show)
+   - Target Word (CEFR A1/A2 directly from show; max 2 B1 fallback)
    - Full Sentence Statement (authentic to show)
    - Words Array + Distractor Words Array
    - Fill-in-the-Blank Sentence (for Normal mode)
    - Child-friendly emoji and pronunciation guide
+   - **Traditional Chinese Multi-Meaning Explanations (`phonicsChineseExplanations[ep_id]`)**: Slash-separated synonyms (e.g., `腳踏車 / 自行車`) for both Phonics and Match stages.
+   - **Traditional Chinese Sentence Translations (`orderChineseSentences[ep_id]`)**: Natural, kid-friendly Traditional Chinese sentence translations for all 15 levels (required from Episode 33 onwards for the Order stage).
+   - **Pre-Release Heteronym TTS Audit (`python tools/audit_heteronyms.py {ep_id}`)**: Verify all `targetWord`, `words[]`, and `distractors[]` for English heteronyms (`live`/`lives`, `read`, `wind`, `tear`, `bow`, `close`, `lead`, `record`, etc.). Add per-level `ttsOverrides` whenever contextual pronunciation differs from browser TTS isolated defaults or `singleWordTtsMap`.
 
 
 ---
@@ -87,17 +90,28 @@ Before revising game source code for an episode:
    - Interactive Episode Grid with episode cards (`episodeCard1`, `episodeCard2`, etc.).
    - Visual status badges (*Active 🟢* vs *Locked 🔴*).
 3. **Interactive Game Stages:**
-   - **Easy 🟢:** Sentence unscramble with voice guidance button.
-   - **Listen 🔵:** Tap matching picture card upon hearing spoken word.
-   - **Match 🧩:** Tap matching word card for 3D picture (with 15-mistake reset rule).
+   - **Order / Easy 🟢 (Enhanced from Episode 33 Onwards):**
+     - Sentence unscramble with voice guidance button (`Hear it!`).
+     - **Traditional Chinese Sentence Translation (`#orderZhSentence` / `orderChineseSentences`)**: Displayed directly **underneath** the full-width level picture (`【中文句意】 ...`, keeping the image large via vertical `.pic-panel` column layout) immediately on entering each quiz so the child connects sentence meaning rather than matching sounds blindly.
+     - **Middle-Slot Hint Mechanism (`#orderHintBtn`, 10 Hints per Episode)**: Prominent golden pill button (`💡 Hint (10 left)`, matching Phonics Hint size/style) that fills and locks the **middle placeholder slot** (`Math.floor(words.length / 2)`) with the exact correct word (`hint-locked`) so the child can visually divide the upper half and lower half of longer sentences. Resets to 10 on episode entry, stage switch, or Play Again (usable once per level).
+   - **Listen 🔵 (Anti-Memorization & Word→Sentence Audio from Episode 33 Onwards):**
+     - **Shuffled Question Order (`listenOrder`)**: All 15 levels are Fisher-Yates shuffled on every entry and *Play Again*. When returning to the Stage & Level Selector screen in Listen mode on Ep 33+, the ordered 1–15 word grid is hidden and replaced with a **"🎲 Start Shuffled Listen Challenge"** card.
+     - **Single Audio Button Playing Word Followed by Sentence (`speakWordThenSentence`)**: Do NOT provide a separate "Hear Sentence" button. Both auto-play and tapping `"Hear Word!"` (`#listenReplayBtn`) speak the target word FIRST, pause ~500ms, and then speak the full sentence (`currentLevel.statement`) so learners practice the isolated word first while still getting sentence context to disambiguate similar pictures.
+   - **Match 🧩 (Enhanced from Episode 33 Onwards):**
+     - Tap matching word card for 3D picture (with 15-mistake reset rule).
+     - **Traditional Chinese Multi-Meaning Explanations**: Upon selecting the correct word card (Ep 33+), display the styled `繁體中文釋義` dialogue box below `"Awesome Match! 🎯"` (visual display only, no Chinese TTS), matching the Phonics stage.
    - **Normal 🟡:** Fill-in-the-blank grammar review.
-   - **Hard 🔴:** Sentence unscramble without voice helpers.
-   - **Phonics 🟠 (Phonics V2 from Episode 23 Onwards):**
+   - **Phonics 🟠 (Phonics V2 from Ep 23+, Chinese Explanations Ep 24+, Scaffolding Ep 26+):**
      - **Two Letters Emptied:** Exactly 2 audible letters (vowels and/or consonants) are blanked out (`<span class='phonics-blank-slot' data-slot='0'>_</span>` and `data-slot='1'`). Irregular digraphs and silent letters are avoided.
      - **4 Lowercase Letter Choices:** Player picks from 4 choices (2 targets + 2 distractors), all presented in lowercase.
      - **Explicit 'Confirm ✓' Button:** Validates the two selected letters.
-     - **Persistent Wrong Highlighting & Tap-to-Clear:** Incorrect answers highlight both slot boxes in red (`#e53935` border, `#ffebee` background) accompanied by the instruction *"👆 Tap the red letters above (or cards below) to clear them!"*. Tapping the slot directly or tapping the card deselects and returns the slot to `_`.
+     - **Persistent Wrong Highlighting & Tap-to-Clear:** Incorrect answers highlight wrong slot(s) in red (`#e53935` border, `#ffebee` background) accompanied by *"👆 Tap the red letters above (or cards below) to clear them!"*.
      - **20-Error Episode Cap:** Mistake counter (`Attempts Left: 20 / 20 ❤️`) caps total mistakes per episode at 20 before resetting.
+     - **Traditional Chinese Explanations (Ep 24+):** Displays multi-meaning slash-separated `繁體中文釋義` visually upon level completion (no Chinese TTS).
+     - **Scaffolding (Ep 26+):** Partial-correct feedback (`"letter {x} is correct! 😊"`, green for right slot / red for wrong slot) and top 3-chance Hint button (`💡 Hint (3 left)`) eliminating both distractor letter cards.
+   - **Single-Word Heteronym TTS Protection (All Stages):**
+     - Isolated single-word speech routes through `resolveSpokenText()` (checking per-level `ttsOverrides` first, then global `singleWordTtsMap`, e.g., `"live": "Liv"`, `"lives": "Liv's"`, `"read": "reed"`), while full multi-word sentences speak unmodified so browser TTS resolves context naturally.
+     - Run `python tools/audit_heteronyms.py {ep_id}` before every release.
 
 ---
 
