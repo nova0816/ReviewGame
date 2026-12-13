@@ -28,6 +28,7 @@ window.onStageTabClick = function(diff) {
   currentLevelIndex = 0;
   phonicsAttemptsLeft = 20;
   phonicsHintsLeft = 3;
+  orderHintsLeft = 10;
   setDifficulty(diff);
   
   // Instant Launch Game for Selected Stage starting at Level 1
@@ -3751,9 +3752,28 @@ const listenNextLevelBtn = document.getElementById('listenNextLevelBtn');
 let listenOrder = [];
 let listenAutoSpeakTimer = null;
 
+// Order Stage Hint & Translation State (Episode 33+)
+const MAX_ORDER_HINTS = 10;
+let orderHintsLeft = MAX_ORDER_HINTS;
+let orderLockedSlots = new Set();
+let orderHintUsedInCurrentLevel = false;
+const orderHintBtn = document.getElementById('orderHintBtn');
+const orderZhSentence = document.getElementById('orderZhSentence');
+
 function isListenEp33Plus() {
   const num = parseInt((currentEpisodeKey || '').replace('ep', ''), 10);
   return !isNaN(num) && num >= 33;
+}
+
+function updateOrderHintButton() {
+  if (!orderHintBtn) return;
+  if (currentDifficulty === 'easy' && isListenEp33Plus()) {
+    orderHintBtn.classList.remove('hidden');
+    orderHintBtn.textContent = `💡 Hint (${orderHintsLeft} left)`;
+    orderHintBtn.disabled = (orderHintsLeft <= 0 || orderHintUsedInCurrentLevel || isCurrentLevelSolved);
+  } else {
+    orderHintBtn.classList.add('hidden');
+  }
 }
 
 function buildListenOrder() {
@@ -3853,6 +3873,7 @@ function selectEpisode(epKey) {
   selectedEpisodeTitle.textContent = episodeData[epKey].title;
   phonicsAttemptsLeft = MAX_PHONICS_ERRORS;
   phonicsHintsLeft = MAX_PHONICS_HINTS;
+  orderHintsLeft = MAX_ORDER_HINTS;
   renderLevelGrid();
 }
 
@@ -3969,7 +3990,22 @@ function renderMatchStage() {
           speak(correctWord);
           startConfetti();
           
-          matchMessageText.textContent = "Awesome Match! 🎯";
+          const targetLower = (correctWord || '').toLowerCase().trim();
+          const epDict = phonicsChineseExplanations[currentEpisodeKey];
+          const zhExplanation = (isListenEp33Plus() && epDict) ? epDict[targetLower] : null;
+          if (zhExplanation) {
+            matchMessageText.innerHTML = `
+              <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start;">
+                <div>Awesome Match! 🎯</div>
+                <div class="phonics-zh-dialogue" style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span class="phonics-zh-tag" style="background: #e8f5e9; color: #2e7d32; border: 1.5px solid #a5d6a7; border-radius: 6px; padding: 2px 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.5px;">繁體中文釋義</span>
+                  <span class="phonics-zh-word" style="font-size: 18px; font-weight: 800; color: #1b5e20;">${zhExplanation}</span>
+                </div>
+              </div>
+            `;
+          } else {
+            matchMessageText.textContent = "Awesome Match! 🎯";
+          }
           matchMessageBanner.classList.remove('hidden');
           matchNextLevelBtn.classList.remove('hidden');
         } else {
@@ -4149,11 +4185,32 @@ function initLevel() {
       vocabImage.alt = `Illustration for: ${currentLevel.targetWord}`;
     }
     
-    // Voice helper button visibility
+    // Voice helper button, Chinese sentence, and Hint button visibility
+    orderLockedSlots = new Set();
+    orderHintUsedInCurrentLevel = false;
+
     if (currentDifficulty === 'easy') {
       if (speakPhraseBtn) speakPhraseBtn.classList.remove('hidden');
+      selectedWords = new Array(currentLevel.words.length).fill(null);
+
+      // Episode 33+: Show Traditional Chinese translated sentence below the picture
+      const targetLower = (currentLevel.targetWord || '').toLowerCase().trim();
+      const zhMap = orderChineseSentences[currentEpisodeKey];
+      const zhSentence = (isListenEp33Plus() && zhMap) ? zhMap[targetLower] : null;
+      if (orderZhSentence) {
+        if (zhSentence) {
+          orderZhSentence.innerHTML = `<span class="order-zh-tag">【中文句意】</span><span>${zhSentence}</span>`;
+          orderZhSentence.classList.remove('hidden');
+        } else {
+          orderZhSentence.classList.add('hidden');
+        }
+      }
+      updateOrderHintButton();
     } else {
       if (speakPhraseBtn) speakPhraseBtn.classList.add('hidden');
+      if (orderZhSentence) orderZhSentence.classList.add('hidden');
+      if (orderHintBtn) orderHintBtn.classList.add('hidden');
+      selectedWords = [];
     }
 
     // Set up choices based on difficulty
@@ -4215,7 +4272,7 @@ function renderSlotsTray() {
       slotsTray.appendChild(textSpan);
     }
   } else {
-    // Normal sentence ordering slots rendering
+    // Normal sentence ordering slots rendering (supports middle-slot locked hints)
     const slotsCount = currentLevel.words.length;
     for (let i = 0; i < slotsCount; i++) {
       const slot = document.createElement('div');
@@ -4223,14 +4280,17 @@ function renderSlotsTray() {
       
       if (selectedWords[i]) {
         const card = document.createElement('div');
-        card.className = 'word-card';
-        card.textContent = selectedWords[i];
-        card.addEventListener('click', () => {
-          if (isCurrentLevelSolved) return;
-          playSound('click');
-          selectedWords.splice(i, 1);
-          updateGameFlow();
-        });
+        const isLocked = orderLockedSlots.has(i);
+        card.className = isLocked ? 'word-card hint-locked' : 'word-card';
+        card.textContent = isLocked ? `💡 ${selectedWords[i]}` : selectedWords[i];
+        if (!isLocked) {
+          card.addEventListener('click', () => {
+            if (isCurrentLevelSolved) return;
+            playSound('click');
+            selectedWords[i] = null;
+            updateGameFlow();
+          });
+        }
         slot.appendChild(card);
       } else {
         slot.textContent = '?';
@@ -4243,7 +4303,7 @@ function renderSlotsTray() {
 // Render word pool deck
 function renderWordDeck(availableChoices) {
   wordDeck.innerHTML = '';
-  let tempSelected = [...selectedWords];
+  let tempSelected = selectedWords.filter(w => w !== null && w !== undefined);
   const remainingChoices = [];
   
   availableChoices.forEach(choice => {
@@ -4263,13 +4323,22 @@ function renderWordDeck(availableChoices) {
     card.addEventListener('click', () => {
       if (isCurrentLevelSolved) return;
       const currentLevel = levels[currentLevelIndex];
-      const maxSlots = currentDifficulty === 'normal' ? 1 : currentLevel.words.length;
       
-      if (selectedWords.length < maxSlots) {
-        playSound('click');
-        speak(word);
-        selectedWords.push(word);
-        updateGameFlow();
+      if (currentDifficulty === 'normal') {
+        if (selectedWords.length < 1) {
+          playSound('click');
+          speak(word);
+          selectedWords.push(word);
+          updateGameFlow();
+        }
+      } else {
+        const emptyIdx = selectedWords.indexOf(null);
+        if (emptyIdx !== -1) {
+          playSound('click');
+          speak(word);
+          selectedWords[emptyIdx] = word;
+          updateGameFlow();
+        }
       }
     });
     
@@ -4286,8 +4355,10 @@ function updateGameFlow() {
   slotsTray.classList.remove('correct', 'incorrect');
   messageBanner.classList.add('hidden');
   
-  const maxSlots = currentDifficulty === 'normal' ? 1 : levels[currentLevelIndex].words.length;
-  if (selectedWords.length === maxSlots) {
+  const isComplete = currentDifficulty === 'normal'
+    ? (selectedWords.length === 1)
+    : (selectedWords.length === levels[currentLevelIndex].words.length && selectedWords.every(w => w !== null));
+  if (isComplete) {
     checkAnswer();
   }
 }
@@ -4329,6 +4400,7 @@ function checkAnswer() {
     messageText.textContent = congratsMessages[Math.floor(Math.random() * congratsMessages.length)];
     messageBanner.classList.remove('hidden');
     nextLevelBtn.classList.remove('hidden');
+    updateOrderHintButton();
   } else {
     slotsTray.classList.add('incorrect');
     playSound('incorrect');
@@ -4348,6 +4420,37 @@ speakPhraseBtn.addEventListener('click', () => {
   const currentLevel = levels[currentLevelIndex];
   speak(currentLevel.statement);
 });
+
+if (orderHintBtn) {
+  orderHintBtn.addEventListener('click', () => {
+    if (isCurrentLevelSolved || orderHintUsedInCurrentLevel || orderHintsLeft <= 0 || currentDifficulty !== 'easy' || !isListenEp33Plus()) return;
+    const currentLevel = levels[currentLevelIndex];
+    if (!currentLevel || !currentLevel.words || currentLevel.words.length === 0) return;
+
+    const midIdx = Math.floor(currentLevel.words.length / 2);
+    const targetMidWord = currentLevel.words[midIdx];
+
+    if (selectedWords[midIdx] !== targetMidWord) {
+      const totalAvail = levelChoicesMemo.filter(w => w === targetMidWord).length;
+      const placedCount = selectedWords.filter(w => w === targetMidWord).length;
+      if (placedCount >= totalAvail) {
+        const otherIdx = selectedWords.findIndex((w, idx) => idx !== midIdx && !orderLockedSlots.has(idx) && w === targetMidWord);
+        if (otherIdx !== -1) {
+          selectedWords[otherIdx] = null;
+        }
+      }
+      selectedWords[midIdx] = targetMidWord;
+    }
+
+    orderLockedSlots.add(midIdx);
+    orderHintsLeft--;
+    orderHintUsedInCurrentLevel = true;
+    playSound('click');
+    speak(targetMidWord);
+    updateOrderHintButton();
+    updateGameFlow();
+  });
+}
 
 listenReplayBtn.addEventListener('click', () => {
   playSound('click');
@@ -4565,6 +4668,61 @@ const phonicsChineseExplanations = {
     elephant: "大象 / 小象",
     count: "數數 / 計算數字",
     together: "一起 / 共同結伴"
+  }
+};
+
+// Traditional Chinese Translated Sentences for Order Stage (Episode 33 onwards)
+const orderChineseSentences = {
+  ep33: {
+    playgroup: "孩子們開心地聚在遊戲班裡。",
+    pal: "寫一封親切的信給筆友。",
+    france: "她友善的筆友住在法國。",
+    donkey: "她的新朋友是小驢黛芬。",
+    zebra: "斑馬先生在早上送來信件。",
+    address: "信上寫著佩佩家的住址。",
+    french: "黛芬用法語寫了這封信。",
+    expert: "豬爸爸覺得自己是語言專家。",
+    mean: "這些親切的法語單字是什麼意思呢？",
+    princess: "黛芬喜歡扮成仙女公主玩遊戲。",
+    phone: "豬媽媽打電話給黛芬。",
+    number: "信上寫著黛芬的電話號碼。",
+    words: "佩佩正在練習學習新的法語單字。",
+    understand: "很快地，兩個好朋友彼此聽懂了。",
+    show: "黛芬想要展示她最喜歡的遊戲。"
+  },
+  ep34: {
+    voice: "佩佩聽到樓上傳來奶奶開心的聲音。",
+    tidying: "奶奶和爺爺正在整理收拾。",
+    attic: "閣樓裡一間溫馨舒適的房間。",
+    keep: "爺爺奶奶把古老的寶物都保存在這裡。",
+    help: "孩子們來到樓上幫忙。",
+    ladder: "奶奶拉下一架木梯。",
+    full: "溫馨的閣樓裝得滿滿的。",
+    box: "爺爺打開一個大紙箱。",
+    bottle: "瓶子裡面有一艘小帆船。",
+    need: "爺爺說我全部都需要留著。",
+    decide: "孩子們幫忙決定要留下哪些東西。",
+    case: "爺爺打開這個古老的音樂提箱。",
+    record: "正在播放一張經典的圓形音樂唱片。",
+    dancing: "大家隨著歡樂的音樂跳起舞來。",
+    dog: "這首有趣的歌裡有一隻汪汪叫的小狗。"
+  },
+  ep35: {
+    sheep: "佩佩和小羊蘇西一起玩紙牌。",
+    win: "蘇西贏得遊戲時開心地歡呼。",
+    again: "蘇西又再一次贏了紙牌遊戲。",
+    cheat: "朋友玩遊戲時絕對不可以作弊。",
+    spaghetti: "豬爸爸煮了美味又熱騰騰的義大利麵。",
+    miss: "佩佩開始想念她的好朋友了。",
+    call: "媽媽幫忙打一通電話。",
+    sorry: "好朋友懂得說對不起。",
+    playground: "所有的孩子都在遊樂場玩耍。",
+    pony: "小馬佩德羅正坐著旋轉木馬轉盤。",
+    seesaw: "喬治正在玩木頭蹺蹺板。",
+    golf: "佩佩自己一個人在玩迷你高爾夫球。",
+    elephant: "小象艾蜜莉來到公園了。",
+    count: "媽媽開始數到三。",
+    together: "最要好的朋友最喜歡開心地一起玩。"
   }
 };
 
@@ -5068,6 +5226,7 @@ function resetGame() {
   matchMistakeCount = 0;
   phonicsAttemptsLeft = MAX_PHONICS_ERRORS;
   phonicsHintsLeft = MAX_PHONICS_HINTS;
+  orderHintsLeft = MAX_ORDER_HINTS;
   currentLevelIndex = 0;
   score = 0;
   if (currentDifficulty === 'listen' && isListenEp33Plus()) {

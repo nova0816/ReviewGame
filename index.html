@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=68.0.0">
+  <link rel="stylesheet" href="style.css?v=69.0.0">
 </head>
 <body>
   <!-- Background autumn leaf decorations -->
@@ -372,7 +372,7 @@
       </div>
 
       <div class="start-footer">
-        <span class="version-tag">v68.0.0</span>
+        <span class="version-tag">v69.0.0</span>
       </div>
     </div>
   </div>
@@ -464,13 +464,20 @@
             <span>Hear it!</span>
           </button>
         </div>
+        <!-- Traditional Chinese Sentence Translation (Order Stage, Episode 33+) -->
+        <div class="order-zh-sentence hidden" id="orderZhSentence"></div>
       </section>
 
       <!-- Right Panel: Game Interaction -->
       <section class="play-panel">
         <!-- Target slots tray -->
         <div class="slots-tray-container">
-          <h2 class="section-title" id="interactionTitle">Put the words in order:</h2>
+          <div class="slots-header-row">
+            <h2 class="section-title" id="interactionTitle">Put the words in order:</h2>
+            <button class="order-hint-btn hidden" id="orderHintBtn" type="button" aria-label="Fill middle word hint">
+              💡 Hint (10 left)
+            </button>
+          </div>
           <div class="slots-tray" id="slotsTray">
             <!-- Dynamically populated slots will go here -->
           </div>
@@ -626,6 +633,6 @@
   <!-- Canvas for Confetti -->
   <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
 
-  <script src="app.js?v=68.0.0"></script>
+  <script src="app.js?v=69.0.0"></script>
 </body>
 </html>
