@@ -3549,6 +3549,32 @@ function playSound(type) {
 let listenSentenceTimer = null;
 let speechSequenceToken = 0;
 
+// Single-word TTS pronunciation overrides for English heteronyms (Rule 17).
+// Applied ONLY when speaking an isolated single word, never to full multi-word sentences
+// where browser TTS resolves context automatically. Per-level `ttsOverrides` take precedence.
+const singleWordTtsMap = {
+  "live": "Liv",      // verb /lɪv/ (prevents TTS defaulting to adjective /laɪv/)
+  "lives": "Liv's",   // verb /lɪvz/ (e.g., "lives in France" — prevents TTS defaulting to noun /laɪvz/)
+  "read": "reed"      // present /riːd/ (override with ttsOverrides: { read: "red" } for past tense /rɛd/)
+};
+
+function resolveSpokenText(text) {
+  if (!text || typeof text !== 'string') return text;
+  const trimmed = text.trim();
+  if (!trimmed || trimmed.includes(' ')) return text;
+
+  const lower = trimmed.toLowerCase();
+  const activeIdx = (typeof getActiveLevelIndex === 'function') ? getActiveLevelIndex() : currentLevelIndex;
+  const activeLevel = (levels && levels[activeIdx]) ? levels[activeIdx] : null;
+  if (activeLevel && activeLevel.ttsOverrides && Object.prototype.hasOwnProperty.call(activeLevel.ttsOverrides, lower)) {
+    return activeLevel.ttsOverrides[lower];
+  }
+  if (Object.prototype.hasOwnProperty.call(singleWordTtsMap, lower)) {
+    return singleWordTtsMap[lower];
+  }
+  return text;
+}
+
 function cancelChainedSpeech() {
   speechSequenceToken++;
   if (listenSentenceTimer) {
@@ -3578,7 +3604,8 @@ function speak(text, slow = false) {
   if (soundMuted) return;
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
-    const utterance = createEnglishUtterance(text, slow);
+    const spokenText = resolveSpokenText(text);
+    const utterance = createEnglishUtterance(spokenText, slow);
     window.speechSynthesis.speak(utterance);
   }
 }
@@ -3590,7 +3617,7 @@ function speakWordThenSentence(word, statement) {
 
   const myToken = speechSequenceToken;
   window.speechSynthesis.cancel();
-  const wordUtterance = createEnglishUtterance(word, false);
+  const wordUtterance = createEnglishUtterance(resolveSpokenText(word), false);
 
   if (statement && statement.trim()) {
     let sentenceQueued = false;
